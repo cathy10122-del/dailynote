@@ -1,0 +1,2501 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Daily Note｜運動與飲食日誌</title>
+
+  <!-- PWA & iOS Home Screen Meta -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Daily Note" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="theme-color" content="#FFF8F0" />
+
+  <!-- Inline Sunset Apricot SVG Favicon -->
+  <link id="favicon-link" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23F5935A'/%3E%3Cstop offset='100%25' stop-color='%23E86F3A'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='128' height='128' rx='32' fill='url(%23g)'/%3E%3Ccircle cx='64' cy='64' r='22' fill='%23FFF8F0'/%3E%3Cg stroke='%23FFF8F0' stroke-width='7' stroke-linecap='round'%3E%3Cline x1='64' y1='22' x2='64' y2='32'/%3E%3Cline x1='64' y1='96' x2='64' y2='106'/%3E%3Cline x1='22' y1='64' x2='32' y2='64'/%3E%3Cline x1='96' y1='64' x2='106' y2='64'/%3E%3Cline x1='34' y1='34' x2='41' y2='41'/%3E%3Cline x1='87' y1='87' x2='94' y2='94'/%3E%3Cline x1='94' y1='34' x2='87' y2='41'/%3E%3Cline x1='41' y1='87' x2='34' y2='94'/%3E%3C/g%3E%3C/svg%3E" />
+  <link id="apple-touch-icon-link" rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23F5935A'/%3E%3Cstop offset='100%25' stop-color='%23E86F3A'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' fill='url(%23g)'/%3E%3Ccircle cx='90' cy='90' r='30' fill='%23FFF8F0'/%3E%3Cg stroke='%23FFF8F0' stroke-width='9' stroke-linecap='round'%3E%3Cline x1='90' y1='32' x2='90' y2='46'/%3E%3Cline x1='90' y1='134' x2='90' y2='148'/%3E%3Cline x1='32' y1='90' x2='46' y2='90'/%3E%3Cline x1='134' y1='90' x2='148' y2='90'/%3E%3Cline x1='49' y1='49' x2='59' y2='59'/%3E%3Cline x1='121' y1='121' x2='131' y2='131'/%3E%3Cline x1='131' y1='49' x2='121' y2='59'/%3E%3Cline x1='59' y1='121' x2='49' y2='131'/%3E%3C/g%3E%3C/svg%3E" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS & Chart.js CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans TC', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            cream: '#FFF8F0',
+            ivory: '#FDF5EC',
+            peach: '#FFF0E1',
+            sand: '#F3E5D8',
+            apricot: '#F5935A',
+            terracotta: '#E86F3A',
+            espresso: '#3D2C24',
+            warmgray: '#7C6A5E',
+            coralred: '#E11D48'
+          },
+          boxShadow: {
+            warm: '0 6px 24px -6px rgba(232, 111, 58, 0.12), 0 2px 8px -2px rgba(61, 44, 36, 0.04)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    * {
+      -webkit-tap-highlight-color: transparent;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Inter', 'Noto Sans TC', system-ui, sans-serif;
+      background-color: #FFF8F0;
+      color: #3D2C24;
+      overflow-x: hidden;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @keyframes spin-sync {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .animate-spin-sync { animation: spin-sync 0.9s linear infinite; }
+
+    /* Strict Mobile-Safe Grid for Strength Set Rows */
+    .strength-set-grid {
+      display: grid;
+      grid-template-columns: 32px minmax(0, 1fr) minmax(0, 1fr) 32px;
+      gap: 8px;
+      align-items: center;
+      width: 100%;
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-32 lg:pb-12 antialiased selection:bg-apricot/30">
+
+  <!-- ========================================== -->
+  <!-- TOP HEADER BAR (Clean 2-Button Design)     -->
+  <!-- ========================================== -->
+  <header class="sticky top-0 z-30 bg-cream/92 backdrop-blur-md border-b border-sand">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
+      <!-- Brand + Version + Sync Status -->
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-2xl bg-gradient-to-br from-apricot to-terracotta text-white flex items-center justify-center shadow-warm shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+        </div>
+        <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap min-w-0">
+          <h1 class="text-base sm:text-xl font-extrabold tracking-tight leading-none text-espresso">Daily Note</h1>
+          <span id="sync-status-pill" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-white text-warmgray border border-sand">
+            <span id="sync-dot" class="w-1.5 h-1.5 rounded-full bg-gray-400"></span>
+            <span id="sync-label">本機模式</span>
+          </span>
+        </div>
+      </div>
+
+      <!-- Right: ONLY TWO BUTTONS (Sync + Settings) -->
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="btn-quick-sync" type="button" title="與 Google 試算表同步" class="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-2 rounded-xl bg-gradient-to-r from-apricot to-terracotta text-white text-xs font-bold shadow-warm hover:opacity-95 active:scale-95 transition">
+          <svg id="icon-quick-sync" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+          </svg>
+          <span class="hidden sm:inline">同步</span>
+        </button>
+
+        <button id="btn-open-settings" type="button" title="系統與目標設定" class="p-2 sm:px-3 sm:py-2 rounded-xl bg-white border border-sand text-warmgray hover:text-terracotta hover:border-apricot transition inline-flex items-center gap-1.5">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+          <span class="hidden sm:inline text-xs font-semibold">設定</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================== -->
+  <!-- MAIN BENTO WORKSPACE                       -->
+  <!-- ========================================== -->
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-4 sm:pt-6">
+
+    <!-- Desktop Top Tab Bar (Always visible on Desktop, cleanly above Bento) -->
+    <nav aria-label="主功能分頁" class="hidden lg:grid grid-cols-4 gap-3 mb-5 bg-white border border-sand rounded-2xl p-2 shadow-warm">
+      <button type="button" data-tab="diet" class="tab-btn-desktop flex items-center justify-center gap-2.5 px-4 py-2.5 rounded-xl text-sm font-bold transition">
+        <span class="text-lg">🥗</span><span>飲食紀錄</span>
+      </button>
+      <button type="button" data-tab="workout" class="tab-btn-desktop flex items-center justify-center gap-2.5 px-4 py-2.5 rounded-xl text-sm font-bold transition">
+        <span class="text-lg">🏋️</span><span>重訓紀錄</span>
+      </button>
+      <button type="button" data-tab="cardio" class="tab-btn-desktop flex items-center justify-center gap-2.5 px-4 py-2.5 rounded-xl text-sm font-bold transition">
+        <span class="text-lg">🏃</span><span>跑步有氧</span>
+      </button>
+      <button type="button" data-tab="trends" class="tab-btn-desktop flex items-center justify-center gap-2.5 px-4 py-2.5 rounded-xl text-sm font-bold transition">
+        <span class="text-lg">📈</span><span>趨勢統計</span>
+      </button>
+    </nav>
+
+    <div id="bento-layout" class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+      <!-- ======================================== -->
+      <!-- LEFT SIDEBAR: DATE + DASHBOARD + WEEK    -->
+      <!-- (Hidden automatically on Trends tab)     -->
+      <!-- ======================================== -->
+      <aside id="left-sidebar" class="lg:col-span-4 space-y-4 lg:sticky lg:top-20">
+
+        <!-- Date Bar + Weight Capsule + Week Strip / Expandable Month Calendar -->
+        <section class="bg-white border border-sand rounded-2xl p-4 shadow-warm space-y-3.5">
+          <!-- Date & Quick Weight Row -->
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <div class="flex items-center gap-2">
+              <div id="dash-date-label" class="text-base font-extrabold text-espresso tracking-tight">2026/12/04 (五)</div>
+              <button id="btn-quick-weight" type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-peach text-terracotta border border-apricot/40 hover:bg-apricot hover:text-white transition">
+                <span>⚖️</span>
+                <span id="quick-weight-label">記體重</span>
+              </button>
+            </div>
+
+            <div class="flex items-center gap-1">
+              <button id="btn-prev-day" type="button" class="p-1.5 rounded-lg bg-ivory border border-sand text-warmgray hover:text-terracotta transition" aria-label="前一天">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" /></svg>
+              </button>
+              <button id="btn-today" type="button" class="px-2.5 py-1 rounded-lg bg-peach text-[11px] font-bold text-terracotta border border-apricot/40 hover:opacity-90 transition">今天</button>
+              <button id="btn-next-day" type="button" class="p-1.5 rounded-lg bg-ivory border border-sand text-warmgray hover:text-terracotta transition" aria-label="後一天">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Compact 7-Day Week Strip (Default Plan A) -->
+          <div id="week-strip-wrap">
+            <div class="grid grid-cols-7 text-center text-[10px] font-bold text-warmgray/80 mb-1">
+              <span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span>
+            </div>
+            <div id="week-strip-grid" class="grid grid-cols-7 gap-1">
+              <!-- Rendered by JS -->
+            </div>
+          </div>
+
+          <!-- Expandable Full Month Calendar (Hidden by default) -->
+          <div id="month-calendar-wrap" class="hidden pt-1 border-t border-sand/70 space-y-2">
+            <div class="flex items-center justify-between">
+              <button id="btn-cal-prev-month" type="button" class="p-1.5 rounded-lg hover:bg-peach text-warmgray transition" aria-label="上個月">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" /></svg>
+              </button>
+              <span id="cal-month-title" class="text-xs font-extrabold text-espresso">2026年 12月</span>
+              <button id="btn-cal-next-month" type="button" class="p-1.5 rounded-lg hover:bg-peach text-warmgray transition" aria-label="下個月">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
+              </button>
+            </div>
+            <div class="grid grid-cols-7 text-center text-[10px] font-bold text-warmgray/80">
+              <span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span>
+            </div>
+            <div id="month-calendar-grid" class="grid grid-cols-7 gap-1">
+              <!-- Rendered by JS -->
+            </div>
+          </div>
+
+          <!-- Expand / Collapse Calendar Toggle -->
+          <div class="flex justify-center pt-0.5">
+            <button id="btn-toggle-calendar" type="button" class="text-[11px] font-bold text-warmgray hover:text-terracotta transition px-3 py-1 rounded-full bg-ivory border border-sand/80">
+              展開月曆 ▾
+            </button>
+          </div>
+        </section>
+
+        <!-- Dynamic Tab-Aware Dashboard Card -->
+        <section id="dynamic-dashboard-card" class="bg-white border border-sand rounded-2xl p-4 sm:p-5 shadow-warm">
+          <!-- 1) DIET DASHBOARD -->
+          <div id="dash-view-diet" class="space-y-4">
+            <div class="flex items-center gap-4">
+              <!-- Remaining Calories Ring -->
+              <div class="relative w-28 h-28 shrink-0">
+                <svg class="w-28 h-28 -rotate-90" viewBox="0 0 110 110">
+                  <circle cx="55" cy="55" r="46" stroke="#FFF0E1" stroke-width="10" fill="none" />
+                  <circle id="cal-ring-progress" cx="55" cy="55" r="46" stroke="url(#sunsetGrad)" stroke-width="10" stroke-linecap="round" fill="none" stroke-dasharray="289.03" stroke-dashoffset="289.03" class="transition-all duration-500" />
+                  <defs>
+                    <linearGradient id="sunsetGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                      <stop offset="0%" stop-color="#F5935A" />
+                      <stop offset="100%" stop-color="#E86F3A" />
+                    </linearGradient>
+                  </defs>
+                </svg>
+                <div class="absolute inset-0 flex flex-col items-center justify-center text-center px-1">
+                  <span id="dash-rem-label" class="text-[10px] font-bold text-warmgray leading-none">剩餘</span>
+                  <span id="dash-rem-value" class="text-xl font-extrabold text-espresso leading-tight mt-0.5">1500</span>
+                  <span class="text-[10px] font-semibold text-warmgray leading-none">kcal</span>
+                </div>
+              </div>
+
+              <!-- Right Metrics -->
+              <div class="flex-1 space-y-2.5 min-w-0">
+                <div class="text-[11px] text-warmgray bg-ivory border border-sand/80 rounded-xl px-2.5 py-1.5">
+                  已攝取 <strong id="dash-cal-in" class="text-espresso">0</strong> / 總額度 <strong id="dash-cal-budget" class="text-terracotta">1500</strong>
+                </div>
+
+                <!-- Protein Bar -->
+                <div>
+                  <div class="flex items-center justify-between text-xs mb-1">
+                    <span class="font-semibold text-warmgray">蛋白質</span>
+                    <span class="font-bold"><span id="dash-pro-in" class="text-amber-600">0</span> <span class="text-[11px] font-normal text-warmgray">/ <span id="dash-pro-goal">80</span>g</span></span>
+                  </div>
+                  <div class="w-full h-2 rounded-full bg-peach overflow-hidden">
+                    <div id="dash-pro-bar" class="h-full rounded-full bg-gradient-to-r from-amber-400 to-apricot transition-all duration-500" style="width: 0%"></div>
+                  </div>
+                </div>
+
+                <!-- Exercise Burn & Net Intake -->
+                <div class="grid grid-cols-2 gap-2">
+                  <div class="rounded-xl bg-ivory border border-sand/80 px-2.5 py-1.5">
+                    <div class="text-[10px] text-warmgray">運動消耗</div>
+                    <div class="text-xs font-extrabold text-terracotta"><span id="dash-cal-out">0</span> kcal</div>
+                  </div>
+                  <div class="rounded-xl bg-ivory border border-sand/80 px-2.5 py-1.5">
+                    <div class="text-[10px] text-warmgray">淨攝取</div>
+                    <div class="text-xs font-extrabold text-espresso"><span id="dash-cal-net">0</span> kcal</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2) STRENGTH DASHBOARD -->
+          <div id="dash-view-workout" class="hidden space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold text-espresso">🏋️ 今日重訓總覽</span>
+              <span class="text-[11px] font-semibold text-warmgray">自動統計當日組數與容量</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2.5">
+              <div class="rounded-xl bg-ivory border border-sand p-3">
+                <div class="text-[11px] text-warmgray">重訓消耗</div>
+                <div class="text-lg font-extrabold text-terracotta mt-0.5"><span id="dash-str-cal">0</span> <span class="text-xs font-semibold">kcal</span></div>
+              </div>
+              <div class="rounded-xl bg-ivory border border-sand p-3">
+                <div class="text-[11px] text-warmgray">完成總組數</div>
+                <div class="text-lg font-extrabold text-espresso mt-0.5"><span id="dash-str-sets">0</span> <span class="text-xs font-semibold">組</span></div>
+              </div>
+              <div class="rounded-xl bg-ivory border border-sand p-3">
+                <div class="text-[11px] text-warmgray">總訓練容量</div>
+                <div class="text-lg font-extrabold text-amber-600 mt-0.5"><span id="dash-str-vol">0</span> <span class="text-xs font-semibold">kg</span></div>
+              </div>
+              <div class="rounded-xl bg-ivory border border-sand p-3">
+                <div class="text-[11px] text-warmgray">訓練動作</div>
+                <div class="text-lg font-extrabold text-espresso mt-0.5"><span id="dash-str-count">0</span> <span class="text-xs font-semibold">項</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3) CARDIO DASHBOARD -->
+          <div id="dash-view-cardio" class="hidden space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold text-espresso">🏃 今日有氧總覽</span>
+              <span class="text-[11px] font-semibold text-warmgray">自動彙整距離、配速與心率</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2.5">
+              <div class="rounded-xl bg-ivory border border-sand p-3">
+                <div class="text-[11px] text-warmgray">有氧消耗</div>
+                <div class="text-lg font-extrabold text-terracotta mt-0.5"><span id="dash-car-cal">0</span> <span class="text-xs font-semibold">kcal</span></div>
+              </div>
+              <div class="rounded-xl bg-ivory border border-sand p-3">
+                <div class="text-[11px] text-warmgray">總距離</div>
+                <div class="text-lg font-extrabold text-espresso mt-0.5"><span id="dash-car-dist">0</span> <span class="text-xs font-semibold">km</span></div>
+              </div>
+              <div class="rounded-xl bg-ivory border border-sand p-3">
+                <div class="text-[11px] text-warmgray">總時長</div>
+                <div class="text-lg font-extrabold text-espresso mt-0.5"><span id="dash-car-dur">0</span> <span class="text-xs font-semibold">分</span></div>
+              </div>
+              <div class="rounded-xl bg-ivory border border-sand p-3">
+                <div class="text-[11px] text-warmgray">平均配速 / 心率</div>
+                <div id="dash-car-pacehr" class="text-sm font-extrabold text-amber-600 mt-1 truncate">--</div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </aside>
+
+      <!-- ======================================== -->
+      <!-- RIGHT WORKSPACE: 4 TAB PANELS            -->
+      <!-- ======================================== -->
+      <div id="right-workspace" class="lg:col-span-8 space-y-5">
+
+        <!-- ========================================== -->
+        <!-- TAB 1: DIET (飲食紀錄 - 4 Meal Cards Only) -->
+        <!-- ========================================== -->
+        <main id="panel-diet" class="space-y-4">
+          <div id="meals-bento-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <!-- Rendered by JS -->
+          </div>
+        </main>
+
+        <!-- ========================================== -->
+        <!-- TAB 2: WORKOUT (重訓紀錄)                   -->
+        <!-- ========================================== -->
+        <main id="panel-workout" class="space-y-4 hidden">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="text-sm font-extrabold text-espresso">當日重訓清單</h2>
+            <button id="btn-open-add-workout" type="button" class="px-4 py-2 rounded-xl bg-gradient-to-r from-apricot to-terracotta text-white text-xs font-bold shadow-warm hover:opacity-95 transition">
+              + 新增重訓動作
+            </button>
+          </div>
+          <div id="workout-list" class="space-y-3">
+            <!-- Rendered by JS -->
+          </div>
+        </main>
+
+        <!-- ========================================== -->
+        <!-- TAB 3: CARDIO (跑步有氧)                    -->
+        <!-- ========================================== -->
+        <main id="panel-cardio" class="space-y-4 hidden">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <h2 class="text-sm font-extrabold text-espresso">當日有氧清單</h2>
+            <div class="flex items-center gap-2">
+              <button id="btn-shortcut-cardio-photo" type="button" class="px-3 py-2 rounded-xl bg-peach border border-apricot/50 text-terracotta text-xs font-bold hover:bg-apricot hover:text-white transition">
+                📷 上傳運動截圖 AI 辨識
+              </button>
+              <button id="btn-open-add-cardio" type="button" class="px-4 py-2 rounded-xl bg-gradient-to-r from-apricot to-terracotta text-white text-xs font-bold shadow-warm hover:opacity-95 transition">
+                + 新增有氧紀錄
+              </button>
+            </div>
+          </div>
+          <div id="cardio-list" class="space-y-3">
+            <!-- Rendered by JS -->
+          </div>
+        </main>
+
+        <!-- ========================================== -->
+        <!-- TAB 4: TRENDS (趨勢統計 - Full Width)       -->
+        <!-- ========================================== -->
+        <main id="panel-trends" class="space-y-5 hidden">
+          <!-- Period & Custom Date Range Filter Header -->
+          <section class="bg-white border border-sand rounded-2xl p-4 sm:p-5 shadow-warm space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <h2 class="text-base font-extrabold text-espresso">健康與運動趨勢分析</h2>
+                <p id="trend-range-subtitle" class="text-xs text-warmgray mt-0.5">檢視區間：--</p>
+              </div>
+              <!-- Quick Period Selector: 週 / 月 / 季 / 年 -->
+              <div class="inline-flex p-1 rounded-xl bg-peach border border-sand gap-1 self-start sm:self-auto">
+                <button data-period="week" type="button" class="period-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-terracotta text-white shadow-sm transition">週</button>
+                <button data-period="month" type="button" class="period-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold text-warmgray hover:text-espresso transition">月</button>
+                <button data-period="quarter" type="button" class="period-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold text-warmgray hover:text-espresso transition">季</button>
+                <button data-period="year" type="button" class="period-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold text-warmgray hover:text-espresso transition">年</button>
+              </div>
+            </div>
+
+            <!-- Date Range Navigation & Custom Start/End Date Pickers -->
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5 pt-3 border-t border-sand/70">
+              <div class="flex items-center gap-1.5">
+                <button id="btn-trend-prev" type="button" class="px-2.5 py-2 rounded-xl bg-ivory border border-sand text-warmgray hover:text-terracotta transition text-xs font-bold" aria-label="上一個區間">‹ 上一區間</button>
+                <button id="btn-trend-next" type="button" class="px-2.5 py-2 rounded-xl bg-ivory border border-sand text-warmgray hover:text-terracotta transition text-xs font-bold" aria-label="下一個區間">下一區間 ›</button>
+              </div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <input id="trend-start-date" type="date" aria-label="開始日期" class="flex-1 sm:flex-none px-3 py-1.5 rounded-xl bg-ivory border border-sand text-xs font-bold text-espresso focus:outline-none focus:ring-2 focus:ring-terracotta" />
+                <span class="text-xs font-bold text-warmgray">至</span>
+                <input id="trend-end-date" type="date" aria-label="結束日期" class="flex-1 sm:flex-none px-3 py-1.5 rounded-xl bg-ivory border border-sand text-xs font-bold text-espresso focus:outline-none focus:ring-2 focus:ring-terracotta" />
+              </div>
+            </div>
+          </section>
+
+          <!-- Summary KPI Cards for Selected Range -->
+          <section class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+            <div class="bg-white border border-sand rounded-2xl p-3.5 shadow-warm">
+              <div class="text-[11px] font-semibold text-warmgray">平均每日熱量</div>
+              <div id="kpi-avg-cal" class="text-lg font-extrabold text-espresso mt-0.5">--</div>
+            </div>
+            <div class="bg-white border border-sand rounded-2xl p-3.5 shadow-warm">
+              <div class="text-[11px] font-semibold text-warmgray">平均每日蛋白</div>
+              <div id="kpi-avg-pro" class="text-lg font-extrabold text-amber-600 mt-0.5">--</div>
+            </div>
+            <div class="bg-white border border-sand rounded-2xl p-3.5 shadow-warm">
+              <div class="text-[11px] font-semibold text-warmgray">區間運動消耗</div>
+              <div id="kpi-total-burn" class="text-lg font-extrabold text-terracotta mt-0.5">--</div>
+            </div>
+            <div class="bg-white border border-sand rounded-2xl p-3.5 shadow-warm">
+              <div class="text-[11px] font-semibold text-warmgray">有氧總距離</div>
+              <div id="kpi-total-dist" class="text-lg font-extrabold text-espresso mt-0.5">--</div>
+            </div>
+            <div class="col-span-2 sm:col-span-1 bg-white border border-sand rounded-2xl p-3.5 shadow-warm">
+              <div class="text-[11px] font-semibold text-warmgray">區間體重變化</div>
+              <div id="kpi-weight-diff" class="text-lg font-extrabold text-espresso mt-0.5">--</div>
+            </div>
+          </section>
+
+          <!-- 4 Chart.js Cards -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <section class="bg-white border border-sand rounded-2xl p-4 sm:p-5 shadow-warm">
+              <h3 class="text-sm font-bold text-espresso mb-3">體重趨勢 (kg)</h3>
+              <div class="relative h-52 w-full">
+                <canvas id="chart-weight"></canvas>
+              </div>
+            </section>
+
+            <section class="bg-white border border-sand rounded-2xl p-4 sm:p-5 shadow-warm">
+              <h3 class="text-sm font-bold text-espresso mb-3">每日熱量攝取 vs 運動消耗 (kcal)</h3>
+              <div class="relative h-52 w-full">
+                <canvas id="chart-calories"></canvas>
+              </div>
+            </section>
+
+            <section class="bg-white border border-sand rounded-2xl p-4 sm:p-5 shadow-warm">
+              <div class="flex items-center justify-between mb-3">
+                <h3 class="text-sm font-bold text-espresso">每日蛋白質攝取 (g)</h3>
+                <span id="trends-pro-goal-tag" class="text-[11px] font-bold text-amber-600 bg-peach px-2 py-0.5 rounded-full">目標 80g</span>
+              </div>
+              <div class="relative h-52 w-full">
+                <canvas id="chart-protein"></canvas>
+              </div>
+            </section>
+
+            <section class="bg-white border border-sand rounded-2xl p-4 sm:p-5 shadow-warm">
+              <h3 class="text-sm font-bold text-espresso mb-3">有氧距離統計 (km)</h3>
+              <div class="relative h-52 w-full">
+                <canvas id="chart-cardio"></canvas>
+              </div>
+            </section>
+          </div>
+
+          <!-- Cardio Photo Wall -->
+          <section class="bg-white border border-sand rounded-2xl p-4 sm:p-5 shadow-warm space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-bold text-espresso">📷 有氧照片牆</h3>
+              <span id="cardio-photo-count" class="text-xs font-semibold text-warmgray">0 張照片</span>
+            </div>
+            <div id="cardio-photo-wall" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
+              <!-- Rendered by JS -->
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <footer class="mt-10 pt-4 border-t border-sand/80 text-center">
+      <p class="text-xs font-medium text-warmgray">
+        Daily Note <span class="text-terracotta font-bold">v1.12</span> · 日落杏橘健康日誌
+      </p>
+    </footer>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- MOBILE FLOATING BOTTOM NAVIGATION BAR      -->
+  <!-- ========================================== -->
+  <nav aria-label="手機版分頁列" class="lg:hidden fixed bottom-3 left-3 right-3 z-40 bg-white/95 backdrop-blur-md border border-sand rounded-2xl p-1.5 shadow-xl grid grid-cols-4 gap-1">
+    <button type="button" data-tab="diet" class="tab-btn-mobile flex flex-col items-center justify-center py-2 rounded-xl text-[11px] font-bold transition">
+      <span class="text-base leading-none mb-0.5">🥗</span><span>飲食</span>
+    </button>
+    <button type="button" data-tab="workout" class="tab-btn-mobile flex flex-col items-center justify-center py-2 rounded-xl text-[11px] font-bold transition">
+      <span class="text-base leading-none mb-0.5">🏋️</span><span>重訓</span>
+    </button>
+    <button type="button" data-tab="cardio" class="tab-btn-mobile flex flex-col items-center justify-center py-2 rounded-xl text-[11px] font-bold transition">
+      <span class="text-base leading-none mb-0.5">🏃</span><span>有氧</span>
+    </button>
+    <button type="button" data-tab="trends" class="tab-btn-mobile flex flex-col items-center justify-center py-2 rounded-xl text-[11px] font-bold transition">
+      <span class="text-base leading-none mb-0.5">📈</span><span>趨勢</span>
+    </button>
+  </nav>
+
+  <!-- ========================================== -->
+  <!-- MODAL 1: SETTINGS (Goals + Gemini + GAS)   -->
+  <!-- ========================================== -->
+  <div id="modal-settings" class="fixed inset-0 z-50 hidden items-center justify-center bg-espresso/45 backdrop-blur-xs p-4">
+    <div class="bg-white border border-sand rounded-2xl max-w-md w-full p-5 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-extrabold text-espresso">⚙ 系統與目標設定</h3>
+        <button type="button" data-close-modal="modal-settings" class="p-1.5 rounded-lg text-warmgray hover:bg-peach">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <form id="form-settings" class="space-y-3.5">
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-warmgray mb-1">每日熱量目標 (kcal)</label>
+            <input id="set-cal-goal" type="number" min="800" max="6000" step="50" required class="w-full px-3 py-2.5 rounded-xl bg-ivory border border-sand text-sm font-bold focus:outline-none focus:ring-2 focus:ring-terracotta" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-warmgray mb-1">每日蛋白質目標 (g)</label>
+            <input id="set-pro-goal" type="number" min="20" max="400" step="5" required class="w-full px-3 py-2.5 rounded-xl bg-ivory border border-sand text-sm font-bold focus:outline-none focus:ring-2 focus:ring-terracotta" />
+          </div>
+        </div>
+
+        <div class="pt-3 border-t border-sand space-y-1.5">
+          <div class="flex items-center justify-between">
+            <label class="text-xs font-semibold text-warmgray">Gemini API Key（選填）</label>
+            <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" class="text-[11px] font-bold text-terracotta hover:underline">前往 Google AI Studio 取得 ↗</a>
+          </div>
+          <input id="set-gemini-key" type="password" autocomplete="off" placeholder="AIzaSy...（僅存於本機瀏覽器）" class="w-full px-3 py-2 rounded-xl bg-ivory border border-sand text-xs font-mono focus:outline-none focus:ring-2 focus:ring-terracotta" />
+          <p class="text-[11px] text-warmgray leading-relaxed">填入後即可啟用 AI 精準食物估算與有氧照片辨識；留空時會自動改用內建台灣飲食字典。</p>
+        </div>
+
+        <div class="pt-3 border-t border-sand space-y-1.5">
+          <label class="block text-xs font-semibold text-warmgray">Google Apps Script 網頁應用程式網址</label>
+          <input id="set-gas-url" type="url" placeholder="https://script.google.com/macros/s/.../exec" class="w-full px-3 py-2 rounded-xl bg-ivory border border-sand text-xs font-mono focus:outline-none focus:ring-2 focus:ring-terracotta" />
+        </div>
+
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" data-close-modal="modal-settings" class="px-4 py-2 rounded-xl text-xs font-semibold text-warmgray hover:bg-peach">取消</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-gradient-to-r from-apricot to-terracotta text-white text-xs font-bold shadow-warm">儲存設定並同步</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- MODAL 2: QUICK WEIGHT MODAL                -->
+  <!-- ========================================== -->
+  <div id="modal-weight" class="fixed inset-0 z-50 hidden items-center justify-center bg-espresso/45 backdrop-blur-xs p-4">
+    <div class="bg-white border border-sand rounded-2xl max-w-xs w-full p-5 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-extrabold text-espresso">⚖️ 記錄今日體重</h3>
+        <button type="button" data-close-modal="modal-weight" class="p-1.5 rounded-lg text-warmgray hover:bg-peach">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <form id="form-weight" class="space-y-4">
+        <div>
+          <label id="weight-modal-date" class="block text-xs font-semibold text-warmgray mb-1.5">日期</label>
+          <div class="flex items-center gap-2">
+            <input id="input-weight" type="number" min="20" max="250" step="0.1" placeholder="例：56.0" class="flex-1 px-3.5 py-2.5 rounded-xl bg-ivory border border-sand text-base font-extrabold focus:outline-none focus:ring-2 focus:ring-terracotta" />
+            <span class="text-sm font-bold text-warmgray">kg</span>
+          </div>
+        </div>
+        <div class="flex items-center justify-between gap-2">
+          <button id="btn-clear-weight" type="button" class="px-3 py-2 rounded-xl text-xs font-semibold text-coralred hover:bg-rose-50">清除</button>
+          <div class="flex gap-2">
+            <button type="button" data-close-modal="modal-weight" class="px-3.5 py-2 rounded-xl text-xs font-semibold text-warmgray hover:bg-peach">取消</button>
+            <button type="submit" class="px-4 py-2 rounded-xl bg-gradient-to-r from-apricot to-terracotta text-white text-xs font-bold shadow-warm">儲存</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- MODAL 3: MEAL ADD / EDIT MODAL             -->
+  <!-- ========================================== -->
+  <div id="modal-meal" class="fixed inset-0 z-50 hidden items-center justify-center bg-espresso/45 backdrop-blur-xs p-4">
+    <div class="bg-white border border-sand rounded-2xl max-w-md w-full p-5 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <h3 id="meal-modal-title" class="text-base font-extrabold text-espresso">新增餐點</h3>
+        <button type="button" data-close-modal="modal-meal" class="p-1.5 rounded-lg text-warmgray hover:bg-peach">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- Preset Quick-Add Chips (Shown in Add Mode) -->
+      <div id="meal-presets-section" class="space-y-2 pb-3 border-b border-sand">
+        <div class="text-[11px] font-bold text-warmgray">常用餐點快速帶入（點擊即加入）</div>
+        <div id="meal-preset-chips" class="flex flex-wrap gap-1.5 max-h-28 overflow-y-auto no-scrollbar">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+
+      <form id="form-meal" class="space-y-3">
+        <input id="meal-edit-id" type="hidden" />
+        <div class="grid grid-cols-3 gap-2.5">
+          <div class="col-span-1">
+            <label class="block text-[11px] font-semibold text-warmgray mb-1">餐別</label>
+            <select id="meal-type" class="w-full px-2.5 py-2.5 rounded-xl bg-ivory border border-sand text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-terracotta">
+              <option value="早餐">早餐</option>
+              <option value="午餐">午餐</option>
+              <option value="晚餐">晚餐</option>
+              <option value="點心">點心</option>
+            </select>
+          </div>
+          <div class="col-span-2">
+            <label class="block text-[11px] font-semibold text-warmgray mb-1">餐點名稱</label>
+            <input id="meal-name" type="text" required placeholder="例：百香果、黑咖啡、義美高蛋白" class="w-full px-3 py-2.5 rounded-xl bg-ivory border border-sand text-sm focus:outline-none focus:ring-2 focus:ring-terracotta" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-[11px] font-semibold text-warmgray mb-1">份量</label>
+            <input id="meal-qty" type="number" min="0.1" step="0.1" value="1" required class="w-full px-3 py-2.5 rounded-xl bg-ivory border border-sand text-sm font-bold focus:outline-none focus:ring-2 focus:ring-terracotta" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-warmgray mb-1">量詞</label>
+            <select id="meal-unit" class="w-full px-2.5 py-2.5 rounded-xl bg-ivory border border-sand text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-terracotta">
+              <option value="克">克 (g)</option>
+              <option value="毫升">毫升 (ml)</option>
+              <option value="份" selected>份</option>
+              <option value="顆">顆</option>
+              <option value="瓶">瓶</option>
+              <option value="杯">杯</option>
+              <option value="碗">碗</option>
+              <option value="條">條</option>
+              <option value="片">片</option>
+              <option value="匙">匙</option>
+            </select>
+          </div>
+        </div>
+
+        <button id="btn-ai-estimate-meal" type="button" class="w-full py-2 rounded-xl bg-peach border border-apricot/50 text-xs font-bold text-terracotta hover:bg-apricot hover:text-white transition disabled:opacity-50">
+          ✨ AI 自動估算熱量與蛋白質
+        </button>
+        <p id="meal-ai-hint" class="hidden text-[11px] text-terracotta bg-peach/70 px-3 py-2 rounded-xl border border-apricot/30"></p>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-[11px] font-semibold text-warmgray mb-1">熱量 (kcal)</label>
+            <input id="meal-cal" type="number" min="0" step="1" placeholder="留空自動估" class="w-full px-3 py-2.5 rounded-xl bg-ivory border border-sand text-sm font-bold focus:outline-none focus:ring-2 focus:ring-terracotta" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-warmgray mb-1">蛋白質 (g)</label>
+            <input id="meal-pro" type="number" min="0" step="0.1" placeholder="留空自動估" class="w-full px-3 py-2.5 rounded-xl bg-ivory border border-sand text-sm font-bold focus:outline-none focus:ring-2 focus:ring-terracotta" />
+          </div>
+        </div>
+
+        <label id="meal-save-preset-wrap" class="flex items-center gap-2 text-xs font-medium text-warmgray cursor-pointer pt-1">
+          <input id="meal-save-preset" type="checkbox" class="rounded accent-terracotta w-4 h-4" />
+          <span>同時存為常用餐點</span>
+        </label>
+
+        <div class="flex items-center justify-between gap-2 pt-2 border-t border-sand">
+          <button id="btn-delete-meal" type="button" class="hidden px-3.5 py-2 rounded-xl text-xs font-bold text-coralred bg-rose-50 hover:bg-rose-100 transition">刪除</button>
+          <div class="flex gap-2 ml-auto">
+            <button type="button" data-close-modal="modal-meal" class="px-4 py-2 rounded-xl text-xs font-semibold text-warmgray hover:bg-peach">取消</button>
+            <button id="btn-submit-meal" type="submit" class="px-5 py-2 rounded-xl bg-gradient-to-r from-apricot to-terracotta text-white text-xs font-bold shadow-warm">加入餐點</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- MODAL 4: STRENGTH ADD / EDIT MODAL         -->
+  <!-- (Strict Mobile-Safe CSS Grid for Sets)     -->
+  <!-- ========================================== -->
+  <div id="modal-workout" class="fixed inset-0 z-50 hidden items-center justify-center bg-espresso/45 backdrop-blur-xs p-3 sm:p-4">
+    <div class="bg-white border border-sand rounded-2xl max-w-md w-full p-4 sm:p-5 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto overflow-x-hidden">
+      <div class="flex items-center justify-between">
+        <h3 id="workout-modal-title" class="text-base font-extrabold text-espresso">新增重訓動作</h3>
+        <button type="button" data-close-modal="modal-workout" class="p-1.5 rounded-lg text-warmgray hover:bg-peach">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- Quick Exercise Tags -->
+      <div id="quick-exercise-tags" class="flex flex-wrap gap-1.5">
+        <!-- Rendered by JS -->
+      </div>
+
+      <form id="form-workout" class="space-y-3.5">
+        <input id="workout-edit-id" type="hidden" />
+        <div class="grid grid-cols-12 gap-2.5">
+          <div class="col-span-8">
+            <label class="block text-[11px] font-semibold text-warmgray mb-1">動作名稱</label>
+            <input id="workout-name" type="text" required placeholder="例：深蹲、啞鈴臥推" class="w-full min-w-0 px-3 py-2.5 rounded-xl bg-ivory border border-sand text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-terracotta" />
+          </div>
+          <div class="col-span-4">
+            <label class="block text-[11px] font-semibold text-warmgray mb-1">消耗 (kcal)</label>
+            <input id="workout-cal" type="number" min="0" step="1" placeholder="留空自動估" class="w-full min-w-0 px-2.5 py-2.5 rounded-xl bg-ivory border border-sand text-sm font-bold focus:outline-none focus:ring-2 focus:ring-terracotta" />
+          </div>
+        </div>
+
+        <!-- Sets Builder (Mobile-safe strict 4-column grid) -->
+        <div class="space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-espresso">組數明細 <span class="text-terracotta font-extrabold ml-1">總量 <span id="builder-vol-preview">0</span> kg</span></span>
+            <button id="btn-add-set-row" type="button" class="text-xs font-bold text-terracotta hover:underline">+ 新增一組</button>
+          </div>
+
+          <div class="strength-set-grid text-[10px] font-bold text-warmgray px-0.5">
+            <span class="text-center">組別</span>
+            <span>重量 (kg)</span>
+            <span>次數 (下)</span>
+            <span></span>
+          </div>
+
+          <div id="builder-sets-list" class="space-y-2 w-full">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between gap-2 pt-2 border-t border-sand">
+          <button id="btn-delete-workout" type="button" class="hidden px-3.5 py-2 rounded-xl text-xs font-bold text-coralred bg-rose-50 hover:bg-rose-100 transition">刪除</button>
+          <div class="flex gap-2 ml-auto">
+            <button type="button" data-close-modal="modal-workout" class="px-4 py-2 rounded-xl text-xs font-semibold text-warmgray hover:bg-peach">取消</button>
+            <button id="btn-submit-workout" type="submit" class="px-5 py-2 rounded-xl bg-gradient-to-r from-apricot to-terracotta text-white text-xs font-bold shadow-warm">儲存重訓</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- MODAL 5: CARDIO ADD / EDIT MODAL           -->
+  <!-- ========================================== -->
+  <div id="modal-cardio" class="fixed inset-0 z-50 hidden items-center justify-center bg-espresso/45 backdrop-blur-xs p-3 sm:p-4">
+    <div class="bg-white border border-sand rounded-2xl max-w-md w-full p-4 sm:p-5 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <h3 id="cardio-modal-title" class="text-base font-extrabold text-espresso">新增有氧紀錄</h3>
+          <span id="cardio-pace-badge" class="hidden px-2 py-0.5 rounded-full text-[11px] font-bold bg-peach text-terracotta">配速 --</span>
+        </div>
+        <button type="button" data-close-modal="modal-cardio" class="p-1.5 rounded-lg text-warmgray hover:bg-peach">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- Photo Upload + AI Vision -->
+      <div class="rounded-xl border border-dashed border-apricot/60 bg-peach/45 p-3 space-y-2.5">
+        <input id="cardio-photo-input" type="file" accept="image/*" class="hidden" />
+        <div id="cardio-photo-empty" class="flex items-center justify-between gap-2">
+          <div class="text-xs text-warmgray">
+            <div class="font-bold text-espresso">上傳運動截圖 / 跑步機照片</div>
+            <div class="text-[11px]">支援 AI 自動辨識距離、時間、心率與熱量</div>
+          </div>
+          <button id="btn-pick-cardio-photo" type="button" class="shrink-0 px-3 py-1.5 rounded-xl bg-white border border-apricot/50 text-xs font-bold text-terracotta hover:bg-terracotta hover:text-white transition">📷 選照片</button>
+        </div>
+
+        <div id="cardio-photo-preview-wrap" class="hidden items-center gap-3">
+          <img id="cardio-photo-preview" alt="預覽照片" class="w-16 h-16 rounded-xl object-cover border border-sand shrink-0" />
+          <div class="flex-1 min-w-0 space-y-1">
+            <div id="cardio-ai-status" class="text-xs font-bold text-terracotta">已載入照片</div>
+            <div class="flex flex-wrap gap-1.5">
+              <button id="btn-ai-cardio-vision" type="button" class="px-2.5 py-1 rounded-lg bg-white border border-apricot/50 text-[11px] font-bold text-terracotta hover:bg-terracotta hover:text-white transition disabled:opacity-50">✨ AI 辨識數據</button>
+              <button id="btn-remove-cardio-photo" type="button" class="px-2 py-1 rounded-lg text-[11px] font-semibold text-coralred hover:bg-rose-50">移除</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <form id="form-cardio" class="space-y-3">
+        <input id="cardio-edit-id" type="hidden" />
+        <div>
+          <label class="block text-[11px] font-semibold text-warmgray mb-1.5">運動類型</label>
+          <div id="cardio-type-pills" class="flex flex-wrap gap-1.5">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-[11px] font-semibold text-warmgray mb-1">時間 (分鐘)</label>
+            <input id="cardio-dur" type="number" min="1" step="0.5" required placeholder="30" class="w-full px-3 py-2.5 rounded-xl bg-ivory border border-sand text-sm font-bold focus:outline-none focus:ring-2 focus:ring-terracotta" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-warmgray mb-1">距離 (km，選填)</label>
+            <input id="cardio-dist" type="number" min="0" step="0.01" placeholder="5.0" class="w-full px-3 py-2.5 rounded-xl bg-ivory border border-sand text-sm font-bold focus:outline-none focus:ring-2 focus:ring-terracotta" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-warmgray mb-1">平均心率 (bpm)</label>
+            <input id="cardio-hr" type="number" min="40" max="230" step="1" placeholder="148" class="w-full px-3 py-2.5 rounded-xl bg-ivory border border-sand text-sm font-bold focus:outline-none focus:ring-2 focus:ring-terracotta" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-warmgray mb-1">消耗熱量 (kcal)</label>
+            <input id="cardio-cal" type="number" min="0" step="1" required placeholder="260" class="w-full px-3 py-2.5 rounded-xl bg-ivory border border-sand text-sm font-bold focus:outline-none focus:ring-2 focus:ring-terracotta" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-semibold text-warmgray mb-1">備註 (選填)</label>
+          <input id="cardio-note" type="text" placeholder="例：河堤慢跑、體感輕鬆" class="w-full px-3 py-2.5 rounded-xl bg-ivory border border-sand text-sm focus:outline-none focus:ring-2 focus:ring-terracotta" />
+        </div>
+
+        <div class="flex items-center justify-between gap-2 pt-2 border-t border-sand">
+          <button id="btn-delete-cardio" type="button" class="hidden px-3.5 py-2 rounded-xl text-xs font-bold text-coralred bg-rose-50 hover:bg-rose-100 transition">刪除</button>
+          <div class="flex gap-2 ml-auto">
+            <button type="button" data-close-modal="modal-cardio" class="px-4 py-2 rounded-xl text-xs font-semibold text-warmgray hover:bg-peach">取消</button>
+            <button id="btn-submit-cardio" type="submit" class="px-5 py-2 rounded-xl bg-gradient-to-r from-apricot to-terracotta text-white text-xs font-bold shadow-warm">儲存有氧</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- MODAL 6: PHOTO LIGHTBOX                    -->
+  <!-- ========================================== -->
+  <div id="modal-lightbox" class="fixed inset-0 z-50 hidden items-center justify-center bg-espresso/80 backdrop-blur-xs p-4">
+    <div class="bg-white border border-sand rounded-2xl max-w-md w-full overflow-hidden shadow-2xl">
+      <div class="px-4 py-3 flex items-center justify-between border-b border-sand">
+        <span id="lightbox-title" class="text-xs font-bold text-espresso">有氧紀錄照片</span>
+        <button type="button" data-close-modal="modal-lightbox" class="p-1.5 rounded-lg text-warmgray hover:bg-peach">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="p-3 bg-ivory flex items-center justify-center">
+        <img id="lightbox-img" alt="放大圖" class="max-h-[65vh] w-auto rounded-xl object-contain" />
+      </div>
+      <div id="lightbox-meta" class="px-4 py-3 text-xs text-warmgray border-t border-sand"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-24 lg:bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full bg-espresso text-white text-xs font-bold shadow-xl opacity-0 pointer-events-none transition-all duration-300 translate-y-2 max-w-[90vw] text-center">
+    已儲存
+  </div>
+
+  <!-- ========================================== -->
+  <!-- APPLICATION JAVASCRIPT                     -->
+  <!-- ========================================== -->
+  <script>
+    // ==========================================
+    // 1. CONSTANTS & BUILT-IN TAIWAN FOOD DICT
+    // ==========================================
+    const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbxBKShs6fRaUlOiCax4AsR_ZmcNQJtn5Dr-yi72q4A0ZgNcS0dqdCrbI7HZhar9GqnZ3A/exec';
+    const STORAGE_KEYS = {
+      logs: 'dailyNote_logs_v1',
+      goals: 'dailyNote_goals_v1',
+      presets: 'dailyNote_presets_v1',
+      gasUrl: 'dailyNote_gasUrl_v1',
+      geminiKey: 'dailyNote_geminiKey_v1'
+    };
+
+    const MEAL_TYPES = [
+      { key: '早餐', icon: '☀️' },
+      { key: '午餐', icon: '🍱' },
+      { key: '晚餐', icon: '🌙' },
+      { key: '點心', icon: '🍪' }
+    ];
+
+    const UNIT_GRAM_EQUIV = {
+      '克': 1, '毫升': 1, '份': 200, '顆': 60, '瓶': 400,
+      '杯': 300, '碗': 200, '條': 150, '片': 40, '匙': 15
+    };
+
+    const QUICK_EXERCISES = ['深蹲', '硬舉', '臥推', '肩推', '引體向上', '划船', '腿推', '分腿蹲', '核心捲腹', '二頭彎舉'];
+    const CARDIO_TYPES = ['跑步', '飛輪', '滑步機', '健走', '游泳', '其他'];
+    const WEEKDAYS_ZH = ['日', '一', '二', '三', '四', '五', '六'];
+
+    const DEFAULT_PRESETS = [
+      { id: 'p_mom_veg', name: '媽媽素食便當', qty: 1, unit: '份', calories: 450, protein: 22 },
+      { id: 'p_imei', name: '義美高蛋白', qty: 1, unit: '瓶', calories: 147, protein: 21 },
+      { id: 'p_soy', name: '無糖豆漿', qty: 400, unit: '毫升', calories: 140, protein: 14 },
+      { id: 'p_egg', name: '茶葉蛋', qty: 1, unit: '顆', calories: 75, protein: 6.5 },
+      { id: 'p_whey', name: '高蛋白飲', qty: 1, unit: '份', calories: 120, protein: 24 },
+      { id: 'p_sweetpotato', name: '烤地瓜', qty: 150, unit: '克', calories: 195, protein: 2.5 },
+      { id: 'p_latte', name: '超商拿鐵', qty: 1, unit: '杯', calories: 160, protein: 7 },
+      { id: 'p_tofuveg', name: '燙青菜與嫩豆腐', qty: 1, unit: '份', calories: 130, protein: 10 }
+    ];
+
+    // Comprehensive Taiwan Food Dictionary (Specific items first)
+    const LOCAL_FOOD_DICT = [
+      { kw: ['黑咖啡', '美式咖啡', '冰美式', '熱美式', '美式', '手沖咖啡', '手沖', '濃縮咖啡'], cal: 5, pro: 0.3, baseUnit: '杯' },
+      { kw: ['無糖綠茶', '無糖紅茶', '無糖烏龍', '無糖青茶', '無糖茶', '綠茶', '紅茶', '烏龍茶', '開水', '白開水', '氣泡水', '冰水'], cal: 0, pro: 0, baseUnit: '杯' },
+      { kw: ['拿鐵', '卡布奇諾', '鮮奶茶', '紅茶拿鐵', '抹茶拿鐵'], cal: 160, pro: 7, baseUnit: '杯' },
+      { kw: ['義美高蛋白', '高蛋白牛乳'], cal: 147, pro: 21, baseUnit: '瓶' },
+      { kw: ['無糖豆漿', '豆漿'], cal: 140, pro: 14, baseUnit: '瓶' },
+      { kw: ['高蛋白', '乳清'], cal: 120, pro: 24, baseUnit: '份' },
+      { kw: ['牛奶', '鮮奶'], cal: 150, pro: 8, baseUnit: '杯' },
+      { kw: ['優酪乳'], cal: 130, pro: 6.5, baseUnit: '瓶' },
+      { kw: ['咖啡'], cal: 10, pro: 0.3, baseUnit: '杯' },
+      { kw: ['百香果'], cal: 30, pro: 0.7, baseUnit: '顆' },
+      { kw: ['奇異果'], cal: 50, pro: 0.9, baseUnit: '顆' },
+      { kw: ['小番茄', '聖女番茄'], cal: 35, pro: 0.9, baseUnit: '份' },
+      { kw: ['番茄'], cal: 30, pro: 1.2, baseUnit: '顆' },
+      { kw: ['蘋果'], cal: 95, pro: 0.5, baseUnit: '顆' },
+      { kw: ['香蕉'], cal: 105, pro: 1.3, baseUnit: '條' },
+      { kw: ['木瓜'], cal: 75, pro: 0.9, baseUnit: '份' },
+      { kw: ['火龍果'], cal: 100, pro: 2, baseUnit: '份' },
+      { kw: ['酪梨'], cal: 160, pro: 2, baseUnit: '份' },
+      { kw: ['芭樂'], cal: 70, pro: 2, baseUnit: '顆' },
+      { kw: ['橘子', '柳丁'], cal: 60, pro: 1, baseUnit: '顆' },
+      { kw: ['媽媽素食便當', '素食便當'], cal: 450, pro: 22, baseUnit: '份' },
+      { kw: ['健康餐盒', '舒肥餐盒'], cal: 520, pro: 32, baseUnit: '份' },
+      { kw: ['便當'], cal: 680, pro: 28, baseUnit: '份' },
+      { kw: ['雞胸肉', '舒肥雞'], cal: 165, pro: 31, baseUnit: '份' },
+      { kw: ['茶葉蛋', '水煮蛋', '荷包蛋', '炒蛋', '雞蛋', '蛋'], cal: 75, pro: 6.5, baseUnit: '顆' },
+      { kw: ['豆腐', '豆干', '豆皮', '毛豆'], cal: 115, pro: 11, baseUnit: '份' },
+      { kw: ['餐包', '小餐包'], cal: 78, pro: 3.6, baseUnit: '顆' },
+      { kw: ['烤地瓜', '地瓜'], cal: 195, pro: 2.5, baseUnit: '條' },
+      { kw: ['燕麥', '麥片'], cal: 150, pro: 5, baseUnit: '份' },
+      { kw: ['吐司', '麵包'], cal: 140, pro: 4.5, baseUnit: '片' },
+      { kw: ['貝果'], cal: 260, pro: 9, baseUnit: '顆' },
+      { kw: ['白飯', '糙米飯', '飯'], cal: 280, pro: 5, baseUnit: '碗' },
+      { kw: ['燙青菜', '青菜', '生菜', '沙拉'], cal: 75, pro: 2.5, baseUnit: '份' },
+      { kw: ['堅果', '杏仁', '核桃'], cal: 170, pro: 5.5, baseUnit: '份' }
+    ];
+
+    // ==========================================
+    // 2. APPLICATION STATE
+    // ==========================================
+    let allLogs = {};
+    let goals = { calories: 1500, protein: 80 };
+    let presets = [...DEFAULT_PRESETS];
+    let gasUrl = DEFAULT_GAS_URL;
+    let geminiApiKey = '';
+
+    let currentDateKey = toDateKey(new Date());
+    let calendarViewYear = new Date().getFullYear();
+    let calendarViewMonth = new Date().getMonth();
+    let isMonthExpanded = false;
+    let activeTab = 'diet';
+    let trendPeriod = 'week'; // 'week' | 'month' | 'quarter' | 'year' | 'custom'
+    let trendStartDate = '';
+    let trendEndDate = '';
+
+    let workoutBuilderSets = [];
+    let selectedCardioType = '跑步';
+    let pendingCardioPhotoDataUrl = null;
+    let pendingCardioAiBase64 = null;
+
+    let chartInstances = { weight: null, calories: null, protein: null, cardio: null };
+    let toastTimer = null;
+
+    // ==========================================
+    // 3. UTILITIES & APPLE TOUCH ICON GENERATOR
+    // ==========================================
+    function generateAppleTouchIconPNG() {
+      try {
+        const canvas = document.createElement('canvas');
+        canvas.width = 180;
+        canvas.height = 180;
+        const ctx = canvas.getContext('2d');
+        const grad = ctx.createLinearGradient(0, 0, 180, 180);
+        grad.addColorStop(0, '#F5935A');
+        grad.addColorStop(1, '#E86F3A');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, 180, 180);
+
+        ctx.fillStyle = '#FFF8F0';
+        ctx.beginPath();
+        ctx.arc(90, 90, 30, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.strokeStyle = '#FFF8F0';
+        ctx.lineWidth = 9;
+        ctx.lineCap = 'round';
+        for (let i = 0; i < 8; i++) {
+          const angle = (i * Math.PI) / 4;
+          ctx.beginPath();
+          ctx.moveTo(90 + Math.cos(angle) * 44, 90 + Math.sin(angle) * 44);
+          ctx.lineTo(90 + Math.cos(angle) * 58, 90 + Math.sin(angle) * 58);
+          ctx.stroke();
+        }
+        const link = document.getElementById('apple-touch-icon-link');
+        if (link) link.href = canvas.toDataURL('image/png');
+      } catch (e) {}
+    }
+
+    function toDateKey(dateObj) {
+      const y = dateObj.getFullYear();
+      const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+      const d = String(dateObj.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function parseDateKey(key) {
+      const [y, m, d] = key.split('-').map(Number);
+      return new Date(y, m - 1, d);
+    }
+
+    function formatDisplayDate(key) {
+      const dt = parseDateKey(key);
+      return `${key.replace(/-/g, '/')} (${WEEKDAYS_ZH[dt.getDay()]})`;
+    }
+
+    function generateId() {
+      return 'id_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
+    function formatPace(distanceKm, durationMin) {
+      if (!(distanceKm > 0) || !(durationMin > 0)) return '';
+      const paceMin = durationMin / distanceKm;
+      const m = Math.floor(paceMin);
+      const s = Math.round((paceMin - m) * 60);
+      if (s === 60) return `${m + 1}'00"/km`;
+      return `${m}'${String(s).padStart(2, '0')}"/km`;
+    }
+
+    function getLog(key = currentDateKey) {
+      if (!allLogs[key]) allLogs[key] = { meals: [], workouts: [], cardio: [], weight: null };
+      if (!Array.isArray(allLogs[key].meals)) allLogs[key].meals = [];
+      if (!Array.isArray(allLogs[key].workouts)) allLogs[key].workouts = [];
+      if (!Array.isArray(allLogs[key].cardio)) allLogs[key].cardio = [];
+      return allLogs[key];
+    }
+
+    function hasAnyData(key) {
+      const l = allLogs[key];
+      if (!l) return false;
+      return (l.meals && l.meals.length > 0) ||
+             (l.workouts && l.workouts.length > 0) ||
+             (l.cardio && l.cardio.length > 0) ||
+             (l.weight !== null && l.weight !== undefined && l.weight !== '');
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.remove('opacity-0', 'translate-y-2');
+      el.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.add('opacity-0', 'translate-y-2');
+        el.classList.remove('opacity-100', 'translate-y-0');
+      }, 2600);
+    }
+
+    function setSyncStatus(state, label) {
+      const dot = document.getElementById('sync-dot');
+      const txt = document.getElementById('sync-label');
+      const icon = document.getElementById('icon-quick-sync');
+      if (!dot || !txt) return;
+      txt.textContent = label;
+      dot.className = 'w-1.5 h-1.5 rounded-full';
+      if (icon) icon.classList.remove('animate-spin-sync');
+
+      if (state === 'synced') dot.classList.add('bg-emerald-500');
+      else if (state === 'syncing') {
+        dot.classList.add('bg-amber-500', 'animate-pulse');
+        if (icon) icon.classList.add('animate-spin-sync');
+      } else if (state === 'error') dot.classList.add('bg-coralred');
+      else dot.classList.add('bg-gray-400');
+    }
+
+    function openModal(id) {
+      const m = document.getElementById(id);
+      if (!m) return;
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeModal(id) {
+      const m = document.getElementById(id);
+      if (!m) return;
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    // ==========================================
+    // 4. STORAGE & GOOGLE SHEETS SYNC
+    // ==========================================
+    function loadLocalData() {
+      try {
+        const rawLogs = localStorage.getItem(STORAGE_KEYS.logs);
+        if (rawLogs) allLogs = JSON.parse(rawLogs) || {};
+        const rawGoals = localStorage.getItem(STORAGE_KEYS.goals);
+        if (rawGoals) goals = { ...goals, ...JSON.parse(rawGoals) };
+        const rawPresets = localStorage.getItem(STORAGE_KEYS.presets);
+        if (rawPresets) {
+          const parsed = JSON.parse(rawPresets);
+          if (Array.isArray(parsed) && parsed.length > 0) presets = parsed;
+        }
+        const savedUrl = localStorage.getItem(STORAGE_KEYS.gasUrl);
+        gasUrl = savedUrl || DEFAULT_GAS_URL;
+        const savedKey = localStorage.getItem(STORAGE_KEYS.geminiKey);
+        if (savedKey) geminiApiKey = savedKey.trim();
+      } catch (e) {}
+    }
+
+    function persistLocal() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.logs, JSON.stringify(allLogs));
+        localStorage.setItem(STORAGE_KEYS.goals, JSON.stringify(goals));
+        localStorage.setItem(STORAGE_KEYS.presets, JSON.stringify(presets));
+      } catch (e) {}
+    }
+
+    async function pushToSheets(payload) {
+      if (!gasUrl) return;
+      setSyncStatus('syncing', '同步中...');
+      try {
+        await fetch(gasUrl, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+        setSyncStatus('synced', '試算表已同步');
+      } catch (err) {
+        setSyncStatus('error', '同步失敗');
+      }
+    }
+
+    async function pullFromSheets(showFeedback = false) {
+      if (!gasUrl) {
+        setSyncStatus('local', '本機模式');
+        return;
+      }
+      setSyncStatus('syncing', '同步中...');
+      try {
+        const res = await fetch(gasUrl);
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        if (data && data.logs && typeof data.logs === 'object') {
+          Object.keys(data.logs).forEach(dk => {
+            if (!/^\d{4}-\d{2}-\d{2}$/.test(dk)) return;
+            const remoteLog = data.logs[dk];
+            const localLog = allLogs[dk];
+            if (localLog && Array.isArray(localLog.cardio) && Array.isArray(remoteLog.cardio)) {
+              const thumbMap = {};
+              localLog.cardio.forEach(c => { if (c.id && c.photoThumb) thumbMap[c.id] = c.photoThumb; });
+              remoteLog.cardio = remoteLog.cardio.map(c => ({ ...c, photoThumb: c.photoThumb || thumbMap[c.id] || null }));
+            }
+            allLogs[dk] = remoteLog;
+          });
+        }
+        if (data && data.profile) {
+          if (data.profile.goals) goals = { ...goals, ...data.profile.goals };
+          if (Array.isArray(data.profile.presets) && data.profile.presets.length > 0) presets = data.profile.presets;
+        }
+        persistLocal();
+        setSyncStatus('synced', '試算表已同步');
+        renderAll();
+        if (showFeedback) showToast('已與 Google 試算表同步完成');
+      } catch (err) {
+        setSyncStatus('error', '連線異常');
+        if (showFeedback) showToast('無法讀取試算表，請檢查設定網址');
+      }
+    }
+
+    function saveCurrentDay() {
+      persistLocal();
+      if (!gasUrl) return;
+      let logToSync = getLog();
+      if (JSON.stringify(logToSync).length > 46000) {
+        logToSync = {
+          ...logToSync,
+          cardio: (logToSync.cardio || []).map(({ photoThumb, ...rest }) => rest)
+        };
+      }
+      pushToSheets({ type: 'dailyLog', dateKey: currentDateKey, log: logToSync });
+    }
+
+    function saveProfile() {
+      persistLocal();
+      if (gasUrl) pushToSheets({ type: 'profile', profile: { goals, presets } });
+    }
+
+    // ==========================================
+    // 5. AI NUTRITION & CARDIO VISION
+    // ==========================================
+    function fallbackEstimateFood(foodName, qty, unit) {
+      const q = Number(qty) > 0 ? Number(qty) : 1;
+      const u = unit || '份';
+      for (const item of LOCAL_FOOD_DICT) {
+        if (item.kw.some(k => foodName.includes(k))) {
+          const ratio = (q * (UNIT_GRAM_EQUIV[u] || 200)) / (UNIT_GRAM_EQUIV[item.baseUnit] || 200);
+          return {
+            calories: Math.max(0, Math.round(item.cal * ratio)),
+            protein: Number(Math.max(0, item.pro * ratio).toFixed(1)),
+            reason: `內建飲食字典估算（${q}${u} ${foodName}）`
+          };
+        }
+      }
+      if (/[果莓瓜梨桃棗柑橘柚蕉杏李梅櫻榴]/u.test(foodName)) {
+        const ratio = (q * (UNIT_GRAM_EQUIV[u] || 60)) / 100;
+        return { calories: Math.round(55 * ratio), protein: Number((0.8 * ratio).toFixed(1)), reason: '字典粗估參考（水果類）' };
+      }
+      if (/[菜菇筍瓜椒芹蔥蒜葉]/u.test(foodName)) {
+        const ratio = (q * (UNIT_GRAM_EQUIV[u] || 150)) / 150;
+        return { calories: Math.round(50 * ratio), protein: Number((2.0 * ratio).toFixed(1)), reason: '字典粗估參考（蔬菜類）' };
+      }
+      if (/(茶|水|飲|汁)/u.test(foodName)) {
+        const ratio = (q * (UNIT_GRAM_EQUIV[u] || 300)) / 300;
+        return { calories: Math.round(60 * ratio), protein: Number((0.5 * ratio).toFixed(1)), reason: '字典粗估參考（飲品類）' };
+      }
+      const ratio = (q * (UNIT_GRAM_EQUIV[u] || 200)) / 200;
+      return { calories: Math.round(200 * ratio), protein: Number((6 * ratio).toFixed(1)), reason: '字典粗估參考（建議於設定填入 Gemini API Key）' };
+    }
+
+    async function estimateFoodWithAI(foodName, qty = 1, unit = '份') {
+      const q = Number(qty) > 0 ? Number(qty) : 1;
+      const u = unit || '份';
+      if (!geminiApiKey) return fallbackEstimateFood(foodName, q, u);
+
+      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${geminiApiKey}`;
+      const prompt = `請以台灣常見飲食標準估算以下食物的總熱量(kcal)與總蛋白質(g)，並以JSON回傳：
+食物名稱：${foodName}
+份量：${q} ${u}
+注意：黑咖啡/美式/無糖茶熱量接近0；水果蛋白質極低(如百香果1顆約30 kcal, 0.7g蛋白)；請回傳精準合理的數字。`;
+
+      try {
+        const res = await fetch(apiUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{ role: 'user', parts: [{ text: prompt }] }],
+            generationConfig: {
+              responseMimeType: 'application/json',
+              responseSchema: {
+                type: 'OBJECT',
+                properties: {
+                  calories: { type: 'NUMBER' },
+                  protein: { type: 'NUMBER' },
+                  reason: { type: 'STRING' }
+                },
+                required: ['calories', 'protein', 'reason']
+              }
+            }
+          })
+        });
+        if (!res.ok) throw new Error('API Error');
+        const data = await res.json();
+        const parsed = JSON.parse(data.candidates[0].content.parts[0].text);
+        return {
+          calories: Math.max(0, Math.round(Number(parsed.calories) || 0)),
+          protein: Number(Math.max(0, Number(parsed.protein) || 0).toFixed(1)),
+          reason: `✨ Gemini AI：${parsed.reason || foodName}`
+        };
+      } catch (err) {
+        return fallbackEstimateFood(foodName, q, u);
+      }
+    }
+
+    function compressImage(file, maxWidth = 600, quality = 0.6) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error('讀取失敗'));
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onerror = () => reject(new Error('解析失敗'));
+          img.onload = () => {
+            let w = img.width, h = img.height;
+            if (w > maxWidth) {
+              h = Math.round((h * maxWidth) / w);
+              w = maxWidth;
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+            const dataUrl = canvas.toDataURL('image/jpeg', quality);
+            resolve({ dataUrl, base64: dataUrl.split(',')[1] });
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function analyzeCardioPhotoAI(base64Data) {
+      if (!geminiApiKey) return { ok: false, needsKey: true };
+      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${geminiApiKey}`;
+      const prompt = `請辨識這張運動截圖或跑步機照片，提取有氧數據並回傳 JSON：
+type: 從 ["跑步","飛輪","滑步機","健走","游泳","其他"] 選一項
+distance: 距離(km，無則0)
+duration: 時間(分鐘，無則0)
+calories: 消耗熱量(kcal，整數)
+avgHr: 平均心率(bpm，無則0)
+note: 繁體中文簡短摘要(20字內)`;
+
+      try {
+        const res = await fetch(apiUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{
+              role: 'user',
+              parts: [
+                { text: prompt },
+                { inlineData: { mimeType: 'image/jpeg', data: base64Data } }
+              ]
+            }],
+            generationConfig: {
+              responseMimeType: 'application/json',
+              responseSchema: {
+                type: 'OBJECT',
+                properties: {
+                  type: { type: 'STRING' },
+                  distance: { type: 'NUMBER' },
+                  duration: { type: 'NUMBER' },
+                  calories: { type: 'NUMBER' },
+                  avgHr: { type: 'NUMBER' },
+                  note: { type: 'STRING' }
+                },
+                required: ['type', 'distance', 'duration', 'calories', 'avgHr', 'note']
+              }
+            }
+          })
+        });
+        if (!res.ok) throw new Error('Vision Error');
+        const data = await res.json();
+        const p = JSON.parse(data.candidates[0].content.parts[0].text);
+        return {
+          ok: true,
+          type: CARDIO_TYPES.includes(p.type) ? p.type : '跑步',
+          distance: p.distance > 0 ? Number(Number(p.distance).toFixed(2)) : null,
+          duration: p.duration > 0 ? Number(Number(p.duration).toFixed(1)) : null,
+          calories: p.calories > 0 ? Math.round(Number(p.calories)) : null,
+          avgHr: p.avgHr >= 40 && p.avgHr <= 230 ? Math.round(Number(p.avgHr)) : null,
+          note: p.note || ''
+        };
+      } catch (e) {
+        return { ok: false };
+      }
+    }
+
+    // ==========================================
+    // 6. RENDERING: TABS, CALENDAR & DASHBOARD
+    // ==========================================
+    function switchTab(tab) {
+      activeTab = tab;
+      ['diet', 'workout', 'cardio', 'trends'].forEach(t => {
+        document.getElementById('panel-' + t).classList.toggle('hidden', t !== tab);
+      });
+
+      // Desktop nav styling
+      document.querySelectorAll('.tab-btn-desktop').forEach(btn => {
+        const active = btn.dataset.tab === tab;
+        btn.className = active
+          ? 'tab-btn-desktop flex items-center justify-center gap-2.5 px-4 py-2.5 rounded-xl text-sm font-bold transition bg-gradient-to-r from-apricot to-terracotta text-white shadow-warm'
+          : 'tab-btn-desktop flex items-center justify-center gap-2.5 px-4 py-2.5 rounded-xl text-sm font-bold transition text-warmgray hover:bg-ivory hover:text-espresso';
+      });
+
+      // Mobile nav styling
+      document.querySelectorAll('.tab-btn-mobile').forEach(btn => {
+        const active = btn.dataset.tab === tab;
+        btn.className = active
+          ? 'tab-btn-mobile flex flex-col items-center justify-center py-2 rounded-xl text-[11px] font-bold transition bg-gradient-to-r from-apricot to-terracotta text-white shadow-warm'
+          : 'tab-btn-mobile flex flex-col items-center justify-center py-2 rounded-xl text-[11px] font-bold transition text-warmgray';
+      });
+
+      // Hide left sidebar (Date + Dashboard + Calendar) on Trends tab for full-width charts
+      const leftSidebar = document.getElementById('left-sidebar');
+      const rightWorkspace = document.getElementById('right-workspace');
+      if (tab === 'trends') {
+        leftSidebar.classList.add('hidden');
+        rightWorkspace.className = 'lg:col-span-12 space-y-5';
+        renderTrends();
+      } else {
+        leftSidebar.classList.remove('hidden');
+        rightWorkspace.className = 'lg:col-span-8 space-y-5';
+        renderDashboard();
+      }
+    }
+
+    function renderWeekStripAndCalendar() {
+      const selectedDt = parseDateKey(currentDateKey);
+      const todayKey = toDateKey(new Date());
+
+      // 1) Compact 7-day Week Strip (Sunday to Saturday of selected date)
+      const startOfWeek = new Date(selectedDt);
+      startOfWeek.setDate(selectedDt.getDate() - selectedDt.getDay());
+      let weekHtml = '';
+      for (let i = 0; i < 7; i++) {
+        const d = new Date(startOfWeek);
+        d.setDate(startOfWeek.getDate() + i);
+        const key = toDateKey(d);
+        const isSel = key === currentDateKey;
+        const isToday = key === todayKey;
+        const hasDot = hasAnyData(key);
+        let cls = 'h-11 rounded-xl flex flex-col items-center justify-center text-xs font-bold transition ';
+        if (isSel) cls += 'bg-gradient-to-br from-apricot to-terracotta text-white shadow-warm';
+        else if (isToday) cls += 'bg-peach text-terracotta border border-apricot/50';
+        else cls += 'text-espresso hover:bg-ivory';
+
+        weekHtml += `
+          <button type="button" data-pick-date="${key}" class="${cls}">
+            <span>${d.getDate()}</span>
+            <span class="w-1.5 h-1.5 rounded-full mt-0.5 ${hasDot ? (isSel ? 'bg-white' : 'bg-apricot') : 'bg-transparent'}"></span>
+          </button>`;
+      }
+      document.getElementById('week-strip-grid').innerHTML = weekHtml;
+
+      // 2) Full Month Calendar (if expanded)
+      document.getElementById('cal-month-title').textContent = `${calendarViewYear}年 ${calendarViewMonth + 1}月`;
+      const firstDay = new Date(calendarViewYear, calendarViewMonth, 1).getDay();
+      const daysInMonth = new Date(calendarViewYear, calendarViewMonth + 1, 0).getDate();
+      let monthHtml = '';
+      for (let i = 0; i < firstDay; i++) monthHtml += `<div class="h-9"></div>`;
+      for (let day = 1; day <= daysInMonth; day++) {
+        const key = `${calendarViewYear}-${String(calendarViewMonth + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+        const isSel = key === currentDateKey;
+        const isToday = key === todayKey;
+        const hasDot = hasAnyData(key);
+        let cls = 'h-9 rounded-xl flex flex-col items-center justify-center text-xs font-semibold transition ';
+        if (isSel) cls += 'bg-gradient-to-br from-apricot to-terracotta text-white font-extrabold shadow-warm';
+        else if (isToday) cls += 'bg-peach text-terracotta border border-apricot/50 font-bold';
+        else cls += 'text-espresso hover:bg-ivory';
+
+        monthHtml += `
+          <button type="button" data-pick-date="${key}" class="${cls}">
+            <span>${day}</span>
+            <span class="w-1 h-1 rounded-full mt-0.5 ${hasDot ? (isSel ? 'bg-white' : 'bg-apricot') : 'bg-transparent'}"></span>
+          </button>`;
+      }
+      document.getElementById('month-calendar-grid').innerHTML = monthHtml;
+
+      document.querySelectorAll('[data-pick-date]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentDateKey = btn.dataset.pickDate;
+          const dt = parseDateKey(currentDateKey);
+          calendarViewYear = dt.getFullYear();
+          calendarViewMonth = dt.getMonth();
+          renderAll();
+        });
+      });
+    }
+
+    function renderDashboard() {
+      const log = getLog();
+      document.getElementById('dash-date-label').textContent = formatDisplayDate(currentDateKey);
+      const wLabel = document.getElementById('quick-weight-label');
+      wLabel.textContent = (log.weight !== null && log.weight !== undefined && log.weight !== '')
+        ? `${Number(log.weight).toFixed(1)} kg` : '記體重';
+
+      // Switch dashboard view based on activeTab
+      document.getElementById('dash-view-diet').classList.toggle('hidden', activeTab !== 'diet');
+      document.getElementById('dash-view-workout').classList.toggle('hidden', activeTab !== 'workout');
+      document.getElementById('dash-view-cardio').classList.toggle('hidden', activeTab !== 'cardio');
+
+      // 1) Diet Metrics
+      const calIn = log.meals.reduce((s, m) => s + (Number(m.calories) || 0), 0);
+      const proIn = log.meals.reduce((s, m) => s + (Number(m.protein) || 0), 0);
+      const strBurn = log.workouts.reduce((s, w) => s + (Number(w.calories) || 0), 0);
+      const carBurn = log.cardio.reduce((s, c) => s + (Number(c.calories) || 0), 0);
+      const totalBurn = strBurn + carBurn;
+      const totalBudget = goals.calories + totalBurn;
+      const remaining = Math.round(totalBudget - calIn);
+
+      document.getElementById('dash-cal-in').textContent = Math.round(calIn);
+      document.getElementById('dash-cal-budget').textContent = Math.round(totalBudget);
+      document.getElementById('dash-pro-in').textContent = Number(proIn.toFixed(1));
+      document.getElementById('dash-pro-goal').textContent = goals.protein;
+      document.getElementById('dash-cal-out').textContent = Math.round(totalBurn);
+      document.getElementById('dash-cal-net').textContent = Math.round(calIn - totalBurn);
+
+      const remLabel = document.getElementById('dash-rem-label');
+      const remValue = document.getElementById('dash-rem-value');
+      const ring = document.getElementById('cal-ring-progress');
+      const circumference = 289.03;
+
+      if (remaining >= 0) {
+        remLabel.textContent = '剩餘';
+        remLabel.className = 'text-[10px] font-bold text-warmgray leading-none';
+        remValue.textContent = remaining;
+        remValue.className = 'text-xl font-extrabold text-espresso leading-tight mt-0.5';
+        ring.setAttribute('stroke', 'url(#sunsetGrad)');
+      } else {
+        remLabel.textContent = '超出';
+        remLabel.className = 'text-[10px] font-bold text-coralred leading-none';
+        remValue.textContent = Math.abs(remaining);
+        remValue.className = 'text-xl font-extrabold text-coralred leading-tight mt-0.5';
+        ring.setAttribute('stroke', '#E11D48');
+      }
+      const pct = Math.min(1, calIn / Math.max(1, totalBudget));
+      ring.style.strokeDashoffset = (circumference * (1 - pct)).toFixed(2);
+
+      const proPct = Math.min(100, (proIn / Math.max(1, goals.protein)) * 100);
+      document.getElementById('dash-pro-bar').style.width = `${proPct.toFixed(1)}%`;
+
+      // 2) Strength Metrics
+      const totalSets = log.workouts.reduce((s, w) => s + (w.sets ? w.sets.length : 0), 0);
+      const totalVol = log.workouts.reduce((s, w) => s + (w.sets || []).reduce((sv, st) => sv + (Number(st.weight) || 0) * (Number(st.reps) || 0), 0), 0);
+      document.getElementById('dash-str-cal').textContent = Math.round(strBurn);
+      document.getElementById('dash-str-sets').textContent = totalSets;
+      document.getElementById('dash-str-vol').textContent = Math.round(totalVol);
+      document.getElementById('dash-str-count').textContent = log.workouts.length;
+
+      // 3) Cardio Metrics
+      const totalDist = log.cardio.reduce((s, c) => s + (Number(c.distance) || 0), 0);
+      const totalDur = log.cardio.reduce((s, c) => s + (Number(c.duration) || 0), 0);
+      const distDur = log.cardio.reduce((s, c) => s + (Number(c.distance) > 0 ? (Number(c.duration) || 0) : 0), 0);
+      const avgPace = formatPace(totalDist, distDur);
+      const hrList = log.cardio.filter(c => Number(c.avgHr) > 0);
+      const avgHr = hrList.length > 0 ? Math.round(hrList.reduce((s, c) => s + Number(c.avgHr), 0) / hrList.length) : null;
+      const paceHrParts = [];
+      if (avgPace) paceHrParts.push(avgPace.replace('/km', ''));
+      if (avgHr) paceHrParts.push(`${avgHr}bpm`);
+
+      document.getElementById('dash-car-cal').textContent = Math.round(carBurn);
+      document.getElementById('dash-car-dist').textContent = Number(totalDist.toFixed(2));
+      document.getElementById('dash-car-dur').textContent = Number(totalDur.toFixed(1));
+      document.getElementById('dash-car-pacehr').textContent = paceHrParts.length ? paceHrParts.join(' · ') : '--';
+    }
+
+    // ==========================================
+    // 7. RENDERING: DIET TAB & MEAL MODAL
+    // ==========================================
+    function renderMealsBento() {
+      const log = getLog();
+      const grid = document.getElementById('meals-bento-grid');
+
+      grid.innerHTML = MEAL_TYPES.map(mt => {
+        const items = log.meals.filter(m => m.mealType === mt.key);
+        const subCal = Math.round(items.reduce((s, m) => s + (Number(m.calories) || 0), 0));
+        const subPro = Number(items.reduce((s, m) => s + (Number(m.protein) || 0), 0).toFixed(1));
+
+        return `
+          <div class="bg-white border border-sand rounded-2xl p-4 shadow-warm flex flex-col space-y-3">
+            <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-sand/70">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="text-lg">${mt.icon}</span>
+                <div>
+                  <div class="text-sm font-extrabold text-espresso">${mt.key}</div>
+                  <div class="text-[11px] font-medium text-warmgray">${subCal} kcal · ${subPro}g 蛋白</div>
+                </div>
+              </div>
+              <button type="button" data-add-meal-type="${mt.key}" class="btn-add-meal-cat px-3 py-1.5 rounded-xl bg-peach text-terracotta text-xs font-bold border border-apricot/40 hover:bg-terracotta hover:text-white transition shrink-0">
+                + 新增
+              </button>
+            </div>
+
+            <div class="space-y-2">
+              ${items.length === 0 ? `
+                <div class="py-5 text-center text-xs text-warmgray/70">尚未記錄${mt.key}</div>
+              ` : items.map(m => `
+                <button type="button" data-edit-meal="${m.id}" class="meal-item-card w-full text-left flex items-center justify-between gap-2 p-2.5 rounded-xl bg-ivory/80 border border-sand/70 hover:border-apricot hover:bg-peach/40 transition group">
+                  <div class="min-w-0">
+                    <div class="flex items-center gap-1.5 flex-wrap">
+                      <span class="text-xs font-bold text-espresso truncate">${escapeHtml(m.name)}</span>
+                      ${m.qty && m.unit ? `<span class="px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-peach text-terracotta">${m.qty}${escapeHtml(m.unit)}</span>` : ''}
+                    </div>
+                    <div class="text-[11px] text-warmgray mt-0.5">${Math.round(m.calories)} kcal · 蛋白 ${m.protein}g</div>
+                  </div>
+                  <span class="text-[11px] font-semibold text-warmgray/60 group-hover:text-terracotta shrink-0">編輯 ›</span>
+                </button>
+              `).join('')}
+            </div>
+          </div>`;
+      }).join('');
+
+      grid.querySelectorAll('.btn-add-meal-cat').forEach(btn => {
+        btn.addEventListener('click', () => openMealModal('add', btn.dataset.addMealType));
+      });
+      grid.querySelectorAll('.meal-item-card').forEach(btn => {
+        btn.addEventListener('click', () => openMealModal('edit', null, btn.dataset.editMeal));
+      });
+    }
+
+    function renderPresetChipsInModal() {
+      const container = document.getElementById('meal-preset-chips');
+      container.innerHTML = presets.map(p => `
+        <div class="inline-flex items-center rounded-full bg-ivory border border-sand overflow-hidden text-xs">
+          <button type="button" data-quick-preset="${p.id}" class="btn-quick-preset px-2.5 py-1 font-semibold text-espresso hover:bg-peach hover:text-terracotta transition">
+            ${escapeHtml(p.name)} <span class="text-[10px] text-warmgray">${p.calories}卡</span>
+          </button>
+          <button type="button" data-rm-preset="${p.id}" title="移除常用" class="btn-rm-preset px-1.5 py-1 text-warmgray/60 hover:text-coralred hover:bg-rose-50 transition">×</button>
+        </div>
+      `).join('');
+
+      container.querySelectorAll('.btn-quick-preset').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const item = presets.find(p => p.id === btn.dataset.quickPreset);
+          if (!item) return;
+          const mealType = document.getElementById('meal-type').value;
+          getLog().meals.push({
+            id: generateId(),
+            mealType,
+            name: item.name,
+            qty: item.qty || 1,
+            unit: item.unit || '份',
+            calories: Math.round(item.calories),
+            protein: Number(Number(item.protein).toFixed(1))
+          });
+          closeModal('modal-meal');
+          renderAll();
+          saveCurrentDay();
+          showToast(`已快速加入${mealType}：${item.name}`);
+        });
+      });
+
+      container.querySelectorAll('.btn-rm-preset').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          presets = presets.filter(p => p.id !== btn.dataset.rmPreset);
+          saveProfile();
+          renderPresetChipsInModal();
+          showToast('已移除常用餐點');
+        });
+      });
+    }
+
+    function openMealModal(mode, preselectType = '早餐', editId = null) {
+      document.getElementById('form-meal').reset();
+      document.getElementById('meal-ai-hint').classList.add('hidden');
+      document.getElementById('meal-edit-id').value = '';
+
+      if (mode === 'edit' && editId) {
+        const meal = getLog().meals.find(m => m.id === editId);
+        if (!meal) return;
+        document.getElementById('meal-modal-title').textContent = '編輯餐點';
+        document.getElementById('meal-presets-section').classList.add('hidden');
+        document.getElementById('meal-save-preset-wrap').classList.add('hidden');
+        document.getElementById('btn-delete-meal').classList.remove('hidden');
+        document.getElementById('btn-submit-meal').textContent = '儲存變更';
+
+        document.getElementById('meal-edit-id').value = meal.id;
+        document.getElementById('meal-type').value = meal.mealType || '早餐';
+        document.getElementById('meal-name').value = meal.name || '';
+        document.getElementById('meal-qty').value = meal.qty || 1;
+        document.getElementById('meal-unit').value = meal.unit || '份';
+        document.getElementById('meal-cal').value = meal.calories ?? '';
+        document.getElementById('meal-pro').value = meal.protein ?? '';
+      } else {
+        document.getElementById('meal-modal-title').textContent = `新增${preselectType}`;
+        document.getElementById('meal-presets-section').classList.remove('hidden');
+        document.getElementById('meal-save-preset-wrap').classList.remove('hidden');
+        document.getElementById('btn-delete-meal').classList.add('hidden');
+        document.getElementById('btn-submit-meal').textContent = '加入餐點';
+        document.getElementById('meal-type').value = preselectType;
+        document.getElementById('meal-qty').value = '1';
+        document.getElementById('meal-unit').value = '份';
+        renderPresetChipsInModal();
+      }
+      openModal('modal-meal');
+    }
+
+    // ==========================================
+    // 8. RENDERING: WORKOUT TAB & MODAL
+    // ==========================================
+    function renderWorkoutList() {
+      const log = getLog();
+      const container = document.getElementById('workout-list');
+      if (log.workouts.length === 0) {
+        container.innerHTML = `<div class="bg-white border border-sand rounded-2xl p-8 text-center text-xs text-warmgray">今日尚無重訓紀錄，點擊上方「+ 新增重訓動作」開始記錄吧！</div>`;
+        return;
+      }
+
+      container.innerHTML = log.workouts.map(w => {
+        const vol = (w.sets || []).reduce((s, st) => s + (Number(st.weight) || 0) * (Number(st.reps) || 0), 0);
+        return `
+          <button type="button" data-edit-workout="${w.id}" class="workout-card w-full text-left bg-white border border-sand rounded-2xl p-4 shadow-warm hover:border-apricot transition space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="text-sm font-extrabold text-espresso">${escapeHtml(w.name)}</span>
+                <span class="px-2 py-0.5 rounded-lg text-[11px] font-bold bg-peach text-terracotta">總量 ${Math.round(vol)} kg</span>
+                <span class="text-xs font-semibold text-warmgray">· ${w.calories || 0} kcal</span>
+              </div>
+              <span class="text-xs font-semibold text-warmgray/70 shrink-0">編輯 ›</span>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              ${(w.sets || []).map((st, i) => `
+                <span class="px-2 py-1 rounded-lg text-[11px] font-semibold bg-ivory border border-sand text-warmgray">#${i + 1}: ${st.weight}kg × ${st.reps}下</span>
+              `).join('')}
+            </div>
+          </button>`;
+      }).join('');
+
+      container.querySelectorAll('.workout-card').forEach(btn => {
+        btn.addEventListener('click', () => openWorkoutModal('edit', btn.dataset.editWorkout));
+      });
+    }
+
+    function updateWorkoutBuilderVolume() {
+      const vol = workoutBuilderSets.reduce((s, st) => s + (Number(st.weight) || 0) * (Number(st.reps) || 0), 0);
+      document.getElementById('builder-vol-preview').textContent = Math.round(vol);
+    }
+
+    function renderWorkoutBuilderSets() {
+      const container = document.getElementById('builder-sets-list');
+      container.innerHTML = workoutBuilderSets.map((st, idx) => `
+        <div class="strength-set-grid">
+          <span class="text-xs font-bold text-warmgray text-center">#${idx + 1}</span>
+          <input type="number" min="0" step="0.5" value="${st.weight}" data-idx="${idx}" data-field="weight" class="set-inp min-w-0 w-full px-2.5 py-2 rounded-xl bg-ivory border border-sand text-xs font-bold text-espresso focus:outline-none focus:ring-2 focus:ring-terracotta" placeholder="kg" />
+          <input type="number" min="1" step="1" value="${st.reps}" data-idx="${idx}" data-field="reps" class="set-inp min-w-0 w-full px-2.5 py-2 rounded-xl bg-ivory border border-sand text-xs font-bold text-espresso focus:outline-none focus:ring-2 focus:ring-terracotta" placeholder="下" />
+          <button type="button" data-rm-set="${idx}" class="btn-rm-set w-8 h-8 flex items-center justify-center rounded-lg text-warmgray/70 hover:text-coralred hover:bg-rose-50 ${workoutBuilderSets.length <= 1 ? 'invisible' : ''}" aria-label="刪除此組">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+      `).join('');
+
+      container.querySelectorAll('.set-inp').forEach(inp => {
+        inp.addEventListener('input', () => {
+          workoutBuilderSets[Number(inp.dataset.idx)][inp.dataset.field] = Number(inp.value) || 0;
+          updateWorkoutBuilderVolume();
+        });
+      });
+
+      container.querySelectorAll('.btn-rm-set').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (workoutBuilderSets.length <= 1) return;
+          workoutBuilderSets.splice(Number(btn.dataset.rmSet), 1);
+          renderWorkoutBuilderSets();
+        });
+      });
+      updateWorkoutBuilderVolume();
+    }
+
+    function openWorkoutModal(mode, editId = null) {
+      document.getElementById('form-workout').reset();
+      document.getElementById('workout-edit-id').value = '';
+      if (mode === 'edit' && editId) {
+        const w = getLog().workouts.find(x => x.id === editId);
+        if (!w) return;
+        document.getElementById('workout-modal-title').textContent = '編輯重訓動作';
+        document.getElementById('btn-delete-workout').classList.remove('hidden');
+        document.getElementById('btn-submit-workout').textContent = '儲存變更';
+        document.getElementById('workout-edit-id').value = w.id;
+        document.getElementById('workout-name').value = w.name || '';
+        document.getElementById('workout-cal').value = w.calories ?? '';
+        workoutBuilderSets = (w.sets && w.sets.length) ? w.sets.map(s => ({ ...s })) : [{ weight: 20, reps: 10 }];
+      } else {
+        document.getElementById('workout-modal-title').textContent = '新增重訓動作';
+        document.getElementById('btn-delete-workout').classList.add('hidden');
+        document.getElementById('btn-submit-workout').textContent = '儲存重訓';
+        workoutBuilderSets = [{ weight: 20, reps: 10 }, { weight: 20, reps: 10 }, { weight: 20, reps: 10 }];
+      }
+      renderWorkoutBuilderSets();
+      openModal('modal-workout');
+    }
+
+    // ==========================================
+    // 9. RENDERING: CARDIO TAB & MODAL
+    // ==========================================
+    function renderCardioPills() {
+      const container = document.getElementById('cardio-type-pills');
+      container.innerHTML = CARDIO_TYPES.map(t => `
+        <button type="button" data-ctype="${t}" class="c-pill px-3 py-1.5 rounded-xl text-xs font-bold transition ${
+          t === selectedCardioType
+            ? 'bg-gradient-to-r from-apricot to-terracotta text-white shadow-warm'
+            : 'bg-ivory border border-sand text-warmgray hover:border-apricot'
+        }">${t}</button>
+      `).join('');
+
+      container.querySelectorAll('.c-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          selectedCardioType = btn.dataset.ctype;
+          renderCardioPills();
+        });
+      });
+    }
+
+    function updateCardioPaceBadge() {
+      const dist = Number(document.getElementById('cardio-dist').value);
+      const dur = Number(document.getElementById('cardio-dur').value);
+      const badge = document.getElementById('cardio-pace-badge');
+      const pace = formatPace(dist, dur);
+      if (pace) {
+        badge.textContent = `配速 ${pace}`;
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+    }
+
+    function renderCardioList() {
+      const log = getLog();
+      const container = document.getElementById('cardio-list');
+      if (log.cardio.length === 0) {
+        container.innerHTML = `<div class="bg-white border border-sand rounded-2xl p-8 text-center text-xs text-warmgray">今日尚無有氧紀錄，可手動新增或上傳手錶截圖 AI 辨識！</div>`;
+        return;
+      }
+
+      container.innerHTML = log.cardio.map(c => {
+        const pace = formatPace(Number(c.distance), Number(c.duration));
+        return `
+          <div data-edit-cardio="${c.id}" class="cardio-card cursor-pointer bg-white border border-sand rounded-2xl p-4 shadow-warm hover:border-apricot transition flex items-start justify-between gap-3">
+            <div class="flex items-start gap-3 min-w-0">
+              ${c.photoThumb ? `<img src="${c.photoThumb}" alt="有氧照片" class="w-16 h-16 rounded-xl object-cover border border-sand shrink-0" />` : ''}
+              <div class="space-y-1 min-w-0">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="px-2 py-0.5 rounded-lg text-xs font-bold bg-peach text-terracotta">${escapeHtml(c.type)}</span>
+                  ${c.distance ? `<span class="text-sm font-extrabold text-espresso">${c.distance} km</span>` : ''}
+                  <span class="text-xs font-semibold text-warmgray">${c.duration} 分</span>
+                  ${pace ? `<span class="text-xs font-bold text-terracotta">配速 ${pace}</span>` : ''}
+                  ${c.avgHr ? `<span class="px-1.5 py-0.5 rounded-md text-[11px] font-bold bg-rose-50 text-coralred">❤️ ${c.avgHr}</span>` : ''}
+                  <span class="text-xs font-semibold text-warmgray">· ${c.calories} kcal</span>
+                </div>
+                ${c.note ? `<p class="text-xs text-warmgray truncate">${escapeHtml(c.note)}</p>` : ''}
+              </div>
+            </div>
+            <span class="text-xs font-semibold text-warmgray/70 shrink-0">編輯 ›</span>
+          </div>`;
+      }).join('');
+
+      container.querySelectorAll('.cardio-card').forEach(card => {
+        card.addEventListener('click', () => openCardioModal('edit', card.dataset.editCardio));
+      });
+    }
+
+    function setCardioModalPhoto(dataUrl, base64 = null) {
+      pendingCardioPhotoDataUrl = dataUrl;
+      pendingCardioAiBase64 = base64;
+      const empty = document.getElementById('cardio-photo-empty');
+      const wrap = document.getElementById('cardio-photo-preview-wrap');
+      const img = document.getElementById('cardio-photo-preview');
+      if (dataUrl) {
+        img.src = dataUrl;
+        empty.classList.add('hidden');
+        wrap.classList.remove('hidden');
+        wrap.classList.add('flex');
+      } else {
+        img.src = '';
+        document.getElementById('cardio-photo-input').value = '';
+        empty.classList.remove('hidden');
+        wrap.classList.add('hidden');
+        wrap.classList.remove('flex');
+      }
+    }
+
+    function openCardioModal(mode, editId = null, autoTriggerPhoto = false) {
+      document.getElementById('form-cardio').reset();
+      document.getElementById('cardio-edit-id').value = '';
+      setCardioModalPhoto(null, null);
+      document.getElementById('cardio-ai-status').textContent = '已載入照片';
+
+      if (mode === 'edit' && editId) {
+        const c = getLog().cardio.find(x => x.id === editId);
+        if (!c) return;
+        document.getElementById('cardio-modal-title').textContent = '編輯有氧紀錄';
+        document.getElementById('btn-delete-cardio').classList.remove('hidden');
+        document.getElementById('btn-submit-cardio').textContent = '儲存變更';
+        document.getElementById('cardio-edit-id').value = c.id;
+        selectedCardioType = CARDIO_TYPES.includes(c.type) ? c.type : '跑步';
+        document.getElementById('cardio-dur').value = c.duration ?? '';
+        document.getElementById('cardio-dist').value = c.distance ?? '';
+        document.getElementById('cardio-hr').value = c.avgHr ?? '';
+        document.getElementById('cardio-cal').value = c.calories ?? '';
+        document.getElementById('cardio-note').value = c.note || '';
+        if (c.photoThumb) setCardioModalPhoto(c.photoThumb, c.photoThumb.split(',')[1]);
+      } else {
+        document.getElementById('cardio-modal-title').textContent = '新增有氧紀錄';
+        document.getElementById('btn-delete-cardio').classList.add('hidden');
+        document.getElementById('btn-submit-cardio').textContent = '儲存有氧';
+        selectedCardioType = '跑步';
+      }
+      renderCardioPills();
+      updateCardioPaceBadge();
+      openModal('modal-cardio');
+      if (autoTriggerPhoto) {
+        setTimeout(() => document.getElementById('cardio-photo-input').click(), 120);
+      }
+    }
+
+    // ==========================================
+    // 10. RENDERING: TRENDS TAB (Chart.js)
+    // ==========================================
+    function updatePeriodButtonStyles() {
+      document.querySelectorAll('.period-btn').forEach(btn => {
+        const active = btn.dataset.period === trendPeriod;
+        btn.className = active
+          ? 'period-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-terracotta text-white shadow-sm transition'
+          : 'period-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold text-warmgray hover:text-espresso transition';
+      });
+    }
+
+    function applyTrendPeriod(period, anchorDateKey = toDateKey(new Date())) {
+      trendPeriod = period;
+      const endDt = parseDateKey(anchorDateKey);
+      const startDt = new Date(endDt);
+
+      if (period === 'week') {
+        startDt.setDate(endDt.getDate() - 6);
+      } else if (period === 'month') {
+        startDt.setMonth(endDt.getMonth() - 1);
+        startDt.setDate(startDt.getDate() + 1);
+      } else if (period === 'quarter') {
+        startDt.setMonth(endDt.getMonth() - 3);
+        startDt.setDate(startDt.getDate() + 1);
+      } else if (period === 'year') {
+        startDt.setFullYear(endDt.getFullYear() - 1);
+        startDt.setDate(startDt.getDate() + 1);
+      }
+
+      trendStartDate = toDateKey(startDt);
+      trendEndDate = toDateKey(endDt);
+      document.getElementById('trend-start-date').value = trendStartDate;
+      document.getElementById('trend-end-date').value = trendEndDate;
+      updatePeriodButtonStyles();
+      if (activeTab === 'trends') renderTrends();
+    }
+
+    function shiftTrendPeriod(direction) {
+      if (!trendStartDate || !trendEndDate) return;
+      const startDt = parseDateKey(trendStartDate);
+      const endDt = parseDateKey(trendEndDate);
+
+      if (trendPeriod === 'week') {
+        startDt.setDate(startDt.getDate() + direction * 7);
+        endDt.setDate(endDt.getDate() + direction * 7);
+      } else if (trendPeriod === 'month') {
+        startDt.setMonth(startDt.getMonth() + direction);
+        endDt.setMonth(endDt.getMonth() + direction);
+      } else if (trendPeriod === 'quarter') {
+        startDt.setMonth(startDt.getMonth() + direction * 3);
+        endDt.setMonth(endDt.getMonth() + direction * 3);
+      } else if (trendPeriod === 'year') {
+        startDt.setFullYear(startDt.getFullYear() + direction);
+        endDt.setFullYear(endDt.getFullYear() + direction);
+      } else {
+        const spanDays = Math.max(1, Math.round((endDt - startDt) / 86400000) + 1);
+        startDt.setDate(startDt.getDate() + direction * spanDays);
+        endDt.setDate(endDt.getDate() + direction * spanDays);
+      }
+
+      trendStartDate = toDateKey(startDt);
+      trendEndDate = toDateKey(endDt);
+      document.getElementById('trend-start-date').value = trendStartDate;
+      document.getElementById('trend-end-date').value = trendEndDate;
+      renderTrends();
+    }
+
+    function renderTrends() {
+      if (!trendStartDate || !trendEndDate) {
+        applyTrendPeriod('week', currentDateKey);
+        return;
+      }
+
+      let startDt = parseDateKey(trendStartDate);
+      let endDt = parseDateKey(trendEndDate);
+      if (startDt > endDt) {
+        const tmp = startDt;
+        startDt = endDt;
+        endDt = tmp;
+        trendStartDate = toDateKey(startDt);
+        trendEndDate = toDateKey(endDt);
+        document.getElementById('trend-start-date').value = trendStartDate;
+        document.getElementById('trend-end-date').value = trendEndDate;
+      }
+
+      const periodNames = { week: '週', month: '月', quarter: '季', year: '年', custom: '自訂' };
+      document.getElementById('trend-range-subtitle').textContent =
+        `檢視區間（${periodNames[trendPeriod] || '自訂'}）：${trendStartDate.replace(/-/g, '/')} ~ ${trendEndDate.replace(/-/g, '/')}`;
+      document.getElementById('trends-pro-goal-tag').textContent = `目標 ${goals.protein}g`;
+
+      const labels = [], weights = [], calsIn = [], calsBurn = [], pros = [], cardioDists = [];
+      const photos = [];
+      const recordedWeights = [];
+      let mealDays = 0, sumCal = 0, sumPro = 0, sumBurn = 0, sumDist = 0;
+
+      const cursor = new Date(startDt);
+      let guard = 0;
+      while (cursor <= endDt && guard < 1500) {
+        guard++;
+        const key = toDateKey(cursor);
+        const log = allLogs[key] || { meals: [], workouts: [], cardio: [], weight: null };
+
+        labels.push(`${cursor.getMonth() + 1}/${cursor.getDate()}`);
+        const wVal = (log.weight !== null && log.weight !== undefined && log.weight !== '') ? Number(log.weight) : null;
+        weights.push(wVal);
+        if (wVal !== null) recordedWeights.push(wVal);
+
+        const dayCal = Math.round((log.meals || []).reduce((s, m) => s + (Number(m.calories) || 0), 0));
+        const dayPro = Number((log.meals || []).reduce((s, m) => s + (Number(m.protein) || 0), 0).toFixed(1));
+        if ((log.meals || []).length > 0) {
+          mealDays++;
+          sumCal += dayCal;
+          sumPro += dayPro;
+        }
+        calsIn.push(dayCal);
+        pros.push(dayPro);
+
+        const dayBurn = Math.round(
+          (log.workouts || []).reduce((s, w) => s + (Number(w.calories) || 0), 0) +
+          (log.cardio || []).reduce((s, c) => s + (Number(c.calories) || 0), 0)
+        );
+        calsBurn.push(dayBurn);
+        sumBurn += dayBurn;
+
+        const dayDist = Number((log.cardio || []).reduce((s, c) => s + (Number(c.distance) || 0), 0).toFixed(2));
+        cardioDists.push(dayDist);
+        sumDist += dayDist;
+
+        (log.cardio || []).forEach(c => {
+          if (c.photoThumb) photos.push({ dateKey: key, label: `${cursor.getMonth() + 1}/${cursor.getDate()}`, ...c });
+        });
+
+        cursor.setDate(cursor.getDate() + 1);
+      }
+
+      // Update Summary KPIs
+      document.getElementById('kpi-avg-cal').textContent = mealDays > 0 ? `${Math.round(sumCal / mealDays)} kcal` : '--';
+      document.getElementById('kpi-avg-pro').textContent = mealDays > 0 ? `${(sumPro / mealDays).toFixed(1)} g` : '--';
+      document.getElementById('kpi-total-burn').textContent = `${Math.round(sumBurn)} kcal`;
+      document.getElementById('kpi-total-dist').textContent = `${Number(sumDist.toFixed(2))} km`;
+
+      const wDiffEl = document.getElementById('kpi-weight-diff');
+      if (recordedWeights.length >= 2) {
+        const diff = Number((recordedWeights[recordedWeights.length - 1] - recordedWeights[0]).toFixed(1));
+        wDiffEl.textContent = `${diff > 0 ? '+' : ''}${diff} kg`;
+        wDiffEl.className = `text-lg font-extrabold mt-0.5 ${diff < 0 ? 'text-emerald-600' : (diff > 0 ? 'text-coralred' : 'text-espresso')}`;
+      } else if (recordedWeights.length === 1) {
+        wDiffEl.textContent = `${recordedWeights[0].toFixed(1)} kg`;
+        wDiffEl.className = 'text-lg font-extrabold text-espresso mt-0.5';
+      } else {
+        wDiffEl.textContent = '--';
+        wDiffEl.className = 'text-lg font-extrabold text-espresso mt-0.5';
+      }
+
+      const commonOpts = {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: {
+          x: { grid: { display: false }, ticks: { color: '#7C6A5E', font: { size: 10 }, maxTicksLimit: 8 } },
+          y: { grid: { color: '#F3E5D8' }, ticks: { color: '#7C6A5E', font: { size: 10 } } }
+        }
+      };
+
+      // 1) Weight Chart
+      if (chartInstances.weight) chartInstances.weight.destroy();
+      chartInstances.weight = new Chart(document.getElementById('chart-weight'), {
+        type: 'line',
+        data: {
+          labels,
+          datasets: [{
+            label: '體重 (kg)',
+            data: weights,
+            borderColor: '#E86F3A',
+            backgroundColor: 'rgba(245, 147, 90, 0.16)',
+            fill: true,
+            tension: 0.35,
+            spanGaps: true,
+            pointBackgroundColor: '#E86F3A',
+            pointRadius: 4
+          }]
+        },
+        options: commonOpts
+      });
+
+      // 2) Calories In vs Burn Chart
+      if (chartInstances.calories) chartInstances.calories.destroy();
+      chartInstances.calories = new Chart(document.getElementById('chart-calories'), {
+        type: 'bar',
+        data: {
+          labels,
+          datasets: [
+            { label: '攝取', data: calsIn, backgroundColor: '#F5935A', borderRadius: 6 },
+            { label: '消耗', data: calsBurn, backgroundColor: '#E11D48', borderRadius: 6 }
+          ]
+        },
+        options: { ...commonOpts, plugins: { legend: { display: true, position: 'top', labels: { boxWidth: 10, font: { size: 11 }, color: '#7C6A5E' } } } }
+      });
+
+      // 3) Protein Chart with Goal Line
+      if (chartInstances.protein) chartInstances.protein.destroy();
+      chartInstances.protein = new Chart(document.getElementById('chart-protein'), {
+        type: 'bar',
+        data: {
+          labels,
+          datasets: [
+            { label: '蛋白質 (g)', data: pros, backgroundColor: '#F59E0B', borderRadius: 6 },
+            {
+              type: 'line',
+              label: '目標',
+              data: labels.map(() => goals.protein),
+              borderColor: '#E86F3A',
+              borderDash: [5, 4],
+              borderWidth: 1.5,
+              pointRadius: 0
+            }
+          ]
+        },
+        options: commonOpts
+      });
+
+      // 4) Cardio Distance Chart
+      if (chartInstances.cardio) chartInstances.cardio.destroy();
+      chartInstances.cardio = new Chart(document.getElementById('chart-cardio'), {
+        type: 'bar',
+        data: {
+          labels,
+          datasets: [{ label: '距離 (km)', data: cardioDists, backgroundColor: '#E86F3A', borderRadius: 6 }]
+        },
+        options: commonOpts
+      });
+
+      // 5) Cardio Photo Wall
+      photos.reverse();
+      document.getElementById('cardio-photo-count').textContent = `${photos.length} 張照片`;
+      const wall = document.getElementById('cardio-photo-wall');
+      if (photos.length === 0) {
+        wall.innerHTML = `<div class="col-span-full py-6 text-center text-xs text-warmgray bg-ivory rounded-xl border border-sand">此區間尚未上傳有氧照片</div>`;
+      } else {
+        wall.innerHTML = photos.map((p, idx) => {
+          const pace = formatPace(Number(p.distance), Number(p.duration));
+          return `
+            <button type="button" data-photo-idx="${idx}" class="photo-wall-card text-left rounded-xl overflow-hidden bg-ivory border border-sand hover:border-apricot transition">
+              <img src="${p.photoThumb}" alt="${escapeHtml(p.type)}" class="w-full h-28 object-cover" />
+              <div class="p-2 space-y-0.5">
+                <div class="flex items-center justify-between text-[10px] font-bold text-terracotta">
+                  <span>${p.label}</span><span>${escapeHtml(p.type)}</span>
+                </div>
+                <div class="text-xs font-extrabold text-espresso truncate">
+                  ${p.distance ? `${p.distance}km` : `${p.duration}分`}${pace ? ` · ${pace.replace('/km', '')}` : ''}
+                </div>
+                ${p.avgHr ? `<div class="text-[10px] font-bold text-coralred">❤️ ${p.avgHr} bpm</div>` : `<div class="text-[10px] text-warmgray">${p.calories} kcal</div>`}
+              </div>
+            </button>`;
+        }).join('');
+
+        wall.querySelectorAll('.photo-wall-card').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const p = photos[Number(btn.dataset.photoIdx)];
+            const pace = formatPace(Number(p.distance), Number(p.duration));
+            document.getElementById('lightbox-img').src = p.photoThumb;
+            document.getElementById('lightbox-title').textContent = `${p.dateKey} ${p.type}紀錄`;
+            document.getElementById('lightbox-meta').textContent = [
+              p.distance ? `${p.distance} km` : '',
+              `${p.duration} 分鐘`,
+              pace ? `配速 ${pace}` : '',
+              p.avgHr ? `心率 ${p.avgHr} bpm` : '',
+              `${p.calories} kcal`
+            ].filter(Boolean).join(' · ');
+            openModal('modal-lightbox');
+          });
+        });
+      }
+    }
+
+    function renderAll() {
+      renderWeekStripAndCalendar();
+      renderDashboard();
+      renderMealsBento();
+      renderWorkoutList();
+      renderCardioList();
+      if (activeTab === 'trends') renderTrends();
+    }
+
+    // ==========================================
+    // 11. EVENT LISTENERS
+    // ==========================================
+    document.querySelectorAll('.tab-btn-desktop, .tab-btn-mobile').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    // Close modal buttons & backdrop click
+    document.querySelectorAll('[data-close-modal]').forEach(btn => {
+      btn.addEventListener('click', () => closeModal(btn.dataset.closeModal));
+    });
+    ['modal-settings', 'modal-weight', 'modal-meal', 'modal-workout', 'modal-cardio', 'modal-lightbox'].forEach(id => {
+      document.getElementById(id).addEventListener('click', (e) => {
+        if (e.target.id === id) closeModal(id);
+      });
+    });
+
+    // Sync & Settings
+    document.getElementById('btn-quick-sync').addEventListener('click', () => pullFromSheets(true));
+    document.getElementById('btn-open-settings').addEventListener('click', () => {
+      document.getElementById('set-cal-goal').value = goals.calories;
+      document.getElementById('set-pro-goal').value = goals.protein;
+      document.getElementById('set-gemini-key').value = geminiApiKey;
+      document.getElementById('set-gas-url').value = gasUrl;
+      openModal('modal-settings');
+    });
+
+    document.getElementById('form-settings').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      goals.calories = Math.max(800, Number(document.getElementById('set-cal-goal').value) || 1500);
+      goals.protein = Math.max(20, Number(document.getElementById('set-pro-goal').value) || 80);
+      geminiApiKey = document.getElementById('set-gemini-key').value.trim();
+      gasUrl = document.getElementById('set-gas-url').value.trim();
+      try {
+        if (geminiApiKey) localStorage.setItem(STORAGE_KEYS.geminiKey, geminiApiKey);
+        else localStorage.removeItem(STORAGE_KEYS.geminiKey);
+        if (gasUrl) localStorage.setItem(STORAGE_KEYS.gasUrl, gasUrl);
+        else localStorage.removeItem(STORAGE_KEYS.gasUrl);
+      } catch (err) {}
+      saveProfile();
+      closeModal('modal-settings');
+      renderAll();
+      if (gasUrl) await pullFromSheets(true);
+      else showToast('已儲存設定');
+    });
+
+    // Date & Calendar Navigation
+    document.getElementById('btn-prev-day').addEventListener('click', () => {
+      const dt = parseDateKey(currentDateKey);
+      dt.setDate(dt.getDate() - 1);
+      currentDateKey = toDateKey(dt);
+      calendarViewYear = dt.getFullYear();
+      calendarViewMonth = dt.getMonth();
+      renderAll();
+    });
+    document.getElementById('btn-next-day').addEventListener('click', () => {
+      const dt = parseDateKey(currentDateKey);
+      dt.setDate(dt.getDate() + 1);
+      currentDateKey = toDateKey(dt);
+      calendarViewYear = dt.getFullYear();
+      calendarViewMonth = dt.getMonth();
+      renderAll();
+    });
+    document.getElementById('btn-today').addEventListener('click', () => {
+      const now = new Date();
+      currentDateKey = toDateKey(now);
+      calendarViewYear = now.getFullYear();
+      calendarViewMonth = now.getMonth();
+      renderAll();
+    });
+    document.getElementById('btn-toggle-calendar').addEventListener('click', () => {
+      isMonthExpanded = !isMonthExpanded;
+      document.getElementById('month-calendar-wrap').classList.toggle('hidden', !isMonthExpanded);
+      document.getElementById('week-strip-wrap').classList.toggle('hidden', isMonthExpanded);
+      document.getElementById('btn-toggle-calendar').textContent = isMonthExpanded ? '收合月曆 ▴' : '展開月曆 ▾';
+    });
+    document.getElementById('btn-cal-prev-month').addEventListener('click', () => {
+      calendarViewMonth--;
+      if (calendarViewMonth < 0) { calendarViewMonth = 11; calendarViewYear--; }
+      renderWeekStripAndCalendar();
+    });
+    document.getElementById('btn-cal-next-month').addEventListener('click', () => {
+      calendarViewMonth++;
+      if (calendarViewMonth > 11) { calendarViewMonth = 0; calendarViewYear++; }
+      renderWeekStripAndCalendar();
+    });
+
+    // Quick Weight Modal
+    document.getElementById('btn-quick-weight').addEventListener('click', () => {
+      document.getElementById('weight-modal-date').textContent = formatDisplayDate(currentDateKey);
+      const w = getLog().weight;
+      document.getElementById('input-weight').value = (w !== null && w !== undefined) ? w : '';
+      openModal('modal-weight');
+      setTimeout(() => document.getElementById('input-weight').focus(), 80);
+    });
+    document.getElementById('form-weight').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const raw = document.getElementById('input-weight').value.trim();
+      getLog().weight = raw === '' ? null : Number(Number(raw).toFixed(1));
+      closeModal('modal-weight');
+      renderAll();
+      saveCurrentDay();
+      showToast(raw === '' ? '已清除今日體重' : `已記錄體重 ${raw} kg`);
+    });
+    document.getElementById('btn-clear-weight').addEventListener('click', () => {
+      getLog().weight = null;
+      closeModal('modal-weight');
+      renderAll();
+      saveCurrentDay();
+      showToast('已清除今日體重');
+    });
+
+    // Meal Modal: AI Estimate, Submit, Delete
+    document.getElementById('btn-ai-estimate-meal').addEventListener('click', async () => {
+      const name = document.getElementById('meal-name').value.trim();
+      if (!name) { showToast('請先輸入餐點名稱'); return; }
+      const btn = document.getElementById('btn-ai-estimate-meal');
+      btn.disabled = true;
+      btn.textContent = '✨ 估算中...';
+      const est = await estimateFoodWithAI(name, document.getElementById('meal-qty').value, document.getElementById('meal-unit').value);
+      document.getElementById('meal-cal').value = est.calories;
+      document.getElementById('meal-pro').value = est.protein;
+      const hint = document.getElementById('meal-ai-hint');
+      hint.textContent = est.reason;
+      hint.classList.remove('hidden');
+      btn.disabled = false;
+      btn.textContent = '✨ AI 自動估算熱量與蛋白質';
+    });
+
+    document.getElementById('form-meal').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const editId = document.getElementById('meal-edit-id').value;
+      const mealType = document.getElementById('meal-type').value;
+      const name = document.getElementById('meal-name').value.trim();
+      const qty = Number(document.getElementById('meal-qty').value) || 1;
+      const unit = document.getElementById('meal-unit').value || '份';
+      let calRaw = document.getElementById('meal-cal').value.trim();
+      let proRaw = document.getElementById('meal-pro').value.trim();
+      let calories = Number(calRaw);
+      let protein = Number(proRaw);
+
+      if (calRaw === '' || proRaw === '') {
+        const btn = document.getElementById('btn-submit-meal');
+        btn.disabled = true;
+        btn.textContent = '估算中...';
+        const est = await estimateFoodWithAI(name, qty, unit);
+        if (calRaw === '') calories = est.calories;
+        if (proRaw === '') protein = est.protein;
+        btn.disabled = false;
+      }
+
+      const log = getLog();
+      const itemData = {
+        id: editId || generateId(),
+        mealType, name, qty, unit,
+        calories: Math.max(0, Math.round(calories || 0)),
+        protein: Number(Math.max(0, Number(protein || 0)).toFixed(1))
+      };
+
+      if (editId) {
+        const idx = log.meals.findIndex(m => m.id === editId);
+        if (idx >= 0) log.meals[idx] = itemData;
+        showToast(`已更新：${name}`);
+      } else {
+        log.meals.push(itemData);
+        if (document.getElementById('meal-save-preset').checked) {
+          presets.unshift({ id: generateId(), name, qty, unit, calories: itemData.calories, protein: itemData.protein });
+          saveProfile();
+        }
+        showToast(`已加入${mealType}：${name}`);
+      }
+      closeModal('modal-meal');
+      renderAll();
+      saveCurrentDay();
+    });
+
+    document.getElementById('btn-delete-meal').addEventListener('click', () => {
+      const editId = document.getElementById('meal-edit-id').value;
+      if (!editId) return;
+      getLog().meals = getLog().meals.filter(m => m.id !== editId);
+      closeModal('modal-meal');
+      renderAll();
+      saveCurrentDay();
+      showToast('已刪除餐點');
+    });
+
+    // Workout Modal Events
+    document.getElementById('btn-open-add-workout').addEventListener('click', () => openWorkoutModal('add'));
+    document.getElementById('btn-add-set-row').addEventListener('click', () => {
+      const last = workoutBuilderSets[workoutBuilderSets.length - 1] || { weight: 20, reps: 10 };
+      workoutBuilderSets.push({ weight: last.weight, reps: last.reps });
+      renderWorkoutBuilderSets();
+    });
+    document.getElementById('form-workout').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const editId = document.getElementById('workout-edit-id').value;
+      const name = document.getElementById('workout-name').value.trim();
+      const calRaw = document.getElementById('workout-cal').value.trim();
+      const calories = calRaw !== '' ? Math.round(Number(calRaw)) : workoutBuilderSets.length * 18;
+      const sets = workoutBuilderSets.map(s => ({ weight: Number(s.weight) || 0, reps: Number(s.reps) || 0 }));
+
+      const log = getLog();
+      const itemData = { id: editId || generateId(), name, calories, sets };
+      if (editId) {
+        const idx = log.workouts.findIndex(w => w.id === editId);
+        if (idx >= 0) log.workouts[idx] = itemData;
+        showToast(`已更新重訓：${name}`);
+      } else {
+        log.workouts.push(itemData);
+        showToast(`已儲存重訓：${name}`);
+      }
+      closeModal('modal-workout');
+      renderAll();
+      saveCurrentDay();
+    });
+    document.getElementById('btn-delete-workout').addEventListener('click', () => {
+      const editId = document.getElementById('workout-edit-id').value;
+      if (!editId) return;
+      getLog().workouts = getLog().workouts.filter(w => w.id !== editId);
+      closeModal('modal-workout');
+      renderAll();
+      saveCurrentDay();
+      showToast('已刪除重訓動作');
+    });
+
+    // Cardio Modal & Photo Vision Events
+    document.getElementById('btn-open-add-cardio').addEventListener('click', () => openCardioModal('add'));
+    document.getElementById('btn-shortcut-cardio-photo').addEventListener('click', () => openCardioModal('add', null, true));
+    document.getElementById('btn-pick-cardio-photo').addEventListener('click', () => document.getElementById('cardio-photo-input').click());
+    document.getElementById('btn-remove-cardio-photo').addEventListener('click', () => setCardioModalPhoto(null, null));
+    document.getElementById('cardio-dist').addEventListener('input', updateCardioPaceBadge);
+    document.getElementById('cardio-dur').addEventListener('input', updateCardioPaceBadge);
+
+    async function runCardioVision() {
+      if (!pendingCardioAiBase64) return;
+      const statusEl = document.getElementById('cardio-ai-status');
+      const btn = document.getElementById('btn-ai-cardio-vision');
+      statusEl.textContent = '✨ AI 辨識中...';
+      btn.disabled = true;
+      const res = await analyzeCardioPhotoAI(pendingCardioAiBase64);
+      btn.disabled = false;
+      if (res.ok) {
+        selectedCardioType = res.type;
+        renderCardioPills();
+        if (res.distance !== null) document.getElementById('cardio-dist').value = res.distance;
+        if (res.duration !== null) document.getElementById('cardio-dur').value = res.duration;
+        if (res.calories !== null) document.getElementById('cardio-cal').value = res.calories;
+        if (res.avgHr !== null) document.getElementById('cardio-hr').value = res.avgHr;
+        if (res.note) document.getElementById('cardio-note').value = res.note;
+        updateCardioPaceBadge();
+        statusEl.textContent = '✅ 已自動填入照片數據';
+        showToast('AI 已完成運動截圖辨識！');
+      } else if (res.needsKey) {
+        statusEl.textContent = '⚠️ 請先於右上角「⚙ 設定」填入 Gemini API Key';
+        showToast('請先於設定填入 Gemini API Key 以啟用照片辨識');
+      } else {
+        statusEl.textContent = '⚠️ 辨識失敗，請手動填寫數據';
+      }
+    }
+
+    document.getElementById('btn-ai-cardio-vision').addEventListener('click', runCardioVision);
+    document.getElementById('cardio-photo-input').addEventListener('change', async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      try {
+        const compressed = await compressImage(file, 600, 0.6);
+        setCardioModalPhoto(compressed.dataUrl, compressed.base64);
+        if (geminiApiKey) await runCardioVision();
+        else document.getElementById('cardio-ai-status').textContent = '已載入照片（填入 Gemini Key 可自動辨識）';
+      } catch (err) {
+        showToast('圖片讀取失敗');
+      }
+    });
+
+    document.getElementById('form-cardio').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const editId = document.getElementById('cardio-edit-id').value;
+      const duration = Number(document.getElementById('cardio-dur').value) || 0;
+      const distRaw = document.getElementById('cardio-dist').value.trim();
+      const distance = distRaw !== '' ? Number(distRaw) : null;
+      const hrRaw = document.getElementById('cardio-hr').value.trim();
+      const avgHr = hrRaw !== '' ? Math.round(Number(hrRaw)) : null;
+      const calories = Math.round(Number(document.getElementById('cardio-cal').value) || 0);
+      const note = document.getElementById('cardio-note').value.trim();
+
+      const log = getLog();
+      const itemData = {
+        id: editId || generateId(),
+        type: selectedCardioType,
+        duration, distance, avgHr, calories, note,
+        photoThumb: pendingCardioPhotoDataUrl || null
+      };
+      if (editId) {
+        const idx = log.cardio.findIndex(c => c.id === editId);
+        if (idx >= 0) log.cardio[idx] = itemData;
+        showToast(`已更新有氧：${selectedCardioType}`);
+      } else {
+        log.cardio.push(itemData);
+        showToast(`已加入有氧：${selectedCardioType}`);
+      }
+      closeModal('modal-cardio');
+      renderAll();
+      saveCurrentDay();
+    });
+
+    // Trends Period & Custom Date Range Filter
+    document.querySelectorAll('.period-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        applyTrendPeriod(btn.dataset.period, currentDateKey);
+      });
+    });
+
+    document.getElementById('btn-trend-prev').addEventListener('click', () => shiftTrendPeriod(-1));
+    document.getElementById('btn-trend-next').addEventListener('click', () => shiftTrendPeriod(1));
+
+    const handleCustomDateChange = () => {
+      const s = document.getElementById('trend-start-date').value;
+      const e = document.getElementById('trend-end-date').value;
+      if (!s || !e) return;
+      trendPeriod = 'custom';
+      trendStartDate = s;
+      trendEndDate = e;
+      updatePeriodButtonStyles();
+      renderTrends();
+    };
+    document.getElementById('trend-start-date').addEventListener('change', handleCustomDateChange);
+    document.getElementById('trend-end-date').addEventListener('change', handleCustomDateChange);
+
+    // ==========================================
+    // 12. INITIALIZE APP
+    // ==========================================
+    function initApp() {
+      generateAppleTouchIconPNG();
+      loadLocalData();
+      applyTrendPeriod('week', currentDateKey);
+
+      // Quick exercise tags in Strength modal
+      const qContainer = document.getElementById('quick-exercise-tags');
+      qContainer.innerHTML = QUICK_EXERCISES.map(ex => `
+        <button type="button" data-qex="${ex}" class="qex-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-ivory border border-sand text-warmgray hover:border-apricot hover:text-terracotta transition">${ex}</button>
+      `).join('');
+      qContainer.querySelectorAll('.qex-btn').forEach(btn => {
+        btn.addEventListener('click', () => { document.getElementById('workout-name').value = btn.dataset.qex; });
+      });
+
+      switchTab('diet');
+      renderAll();
+      if (gasUrl) pullFromSheets(false);
+    }
+
+    window.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
