@@ -1,0 +1,9 @@
+<!doctype html><html lang="zh-Hant"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Daily Note 舊裝置備份</title>
+<style>body{font:17px system-ui;max-width:600px;margin:50px auto;padding:20px;background:#fffbf5;color:#3d2e25}button{padding:16px;border-radius:12px}pre{white-space:pre-wrap}</style>
+<h1>備份這台裝置的 Daily Note</h1><p>請用原本記錄 Daily Note 的瀏覽器開啟。手機與電腦都要各做一次。此頁只讀本機資料，不修改、不上傳日誌。</p>
+<p id="status"></p><button id="export">下載這台裝置的備份</button><p>確認下載完成後，再開啟新版 Apps Script 網址匯入。檔案不包含 Gemini 金鑰。</p>
+<script>
+function read(){const logs=JSON.parse(localStorage.getItem('dailynote_logs_v1')||localStorage.getItem('fitlog_logs')||'{}');const goals=JSON.parse(localStorage.getItem('dailynote_goals_v1')||localStorage.getItem('fitlog_goals')||'{"calories":1500,"protein":80}');const presets=JSON.parse(localStorage.getItem('dailynote_presets_v1')||localStorage.getItem('fitlog_presets')||'[]');return {format:'DailyNoteBackup',version:1,exportedAt:new Date().toISOString(),logs,profile:{goals,presets}};}
+try{document.getElementById('status').textContent='找到 '+Object.keys(read().logs).length+' 天紀錄。如果是 0 天，請確認使用原本的瀏覽器，而非無痕模式或其他 App 的內建瀏覽器。';}catch(e){document.getElementById('status').textContent='讀取錯誤：'+e.message;}
+document.getElementById('export').onclick=()=>{try{const data=read(),blob=new Blob([JSON.stringify(data,(k,v)=>/gemini|apikey|api_key/i.test(k)?undefined:v,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='DailyNote-old-device-'+Date.now()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);document.getElementById('status').textContent='已發起下載，共 '+Object.keys(data.logs).length+' 天。請到下載項目確認 JSON 檔案已保存。';}catch(e){alert('無法解析舊資料，請保留此瀏覽器資料並尋求協助：'+e.message);}};
+</script></html>
