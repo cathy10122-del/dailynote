@@ -57,7 +57,13 @@
         font-size: 16px !important;
         line-height: 1.4;
       }
+      /* 手機上最小字級：10px→11px、11px→12px */
+      .text-\[10px\] { font-size: 11px !important; }
+      .text-\[11px\] { font-size: 12px !important; }
     }
+    /* iOS Safari 的日期欄位有固定的原生寬度，會撐破版面 */
+    input[type="date"] { -webkit-appearance: none; appearance: none; display: block; width: 100%; min-width: 0; max-width: 100%; min-height: 2.5rem; }
+    input[type="date"]::-webkit-date-and-time-value { text-align: left; margin: 0; }
   </style>
 </head>
 <body class="bg-ivory text-espresso font-sans antialiased min-h-screen selection:bg-peach selection:text-terracotta">
@@ -127,9 +133,9 @@
         <button type="button" id="btn-prev-day" aria-label="前一天" class="w-8 h-8 rounded-xl bg-cream hover:bg-peach text-espresso flex items-center justify-center transition shrink-0">
           <i class="fi fi-rr-angle-left text-xs"></i>
         </button>
-        <button type="button" id="btn-open-calendar" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl hover:bg-cream transition min-w-0">
-          <i class="fi fi-rr-calendar text-terracotta text-xs shrink-0"></i>
-          <span id="current-date-label" class="text-sm font-extrabold text-espresso truncate">2026-12-10 (週四)</span>
+        <button type="button" id="btn-open-calendar" class="inline-flex items-center gap-1 sm:gap-1.5 px-1.5 sm:px-2.5 py-1.5 rounded-xl hover:bg-cream transition min-w-0">
+          <span class="hidden sm:inline-flex shrink-0"><i class="fi fi-rr-calendar text-terracotta text-xs"></i></span>
+          <span id="current-date-label" class="text-sm font-extrabold text-espresso whitespace-nowrap">2026-12-10 (週四)</span>
           <i class="fi fi-rr-angle-small-down text-warmgray text-sm shrink-0"></i>
         </button>
         <button type="button" id="btn-jump-today" class="hidden px-2 py-0.5 rounded-full bg-peach text-terracotta text-[11px] font-bold hover:opacity-90 transition shrink-0">今天</button>
@@ -227,6 +233,7 @@
             <button type="button" id="btn-water-edit" class="inline-flex items-center gap-1 text-xs font-extrabold text-sky-600 hover:opacity-80 transition" title="點擊修改今日飲水或目標">
               <i class="fi fi-rr-raindrops text-xs"></i>
               <span id="diet-water-label">0 / 2000ml</span>
+              <i class="fi fi-rr-pencil text-[10px] opacity-60"></i>
             </button>
             <button type="button" id="btn-water-add-250" class="px-1.5 py-0.5 rounded-lg bg-sky-50 text-sky-700 hover:bg-sky-100 text-[11px] font-extrabold active:scale-95 transition">+250</button>
           </div>
@@ -238,15 +245,12 @@
 
     <!-- TAB 2: UNIFIED EXERCISE VIEW -->
     <main id="view-exercise" class="hidden space-y-5">
-      <div class="grid grid-cols-3 gap-2">
+      <div class="grid grid-cols-2 gap-2">
         <button type="button" id="btn-open-workout-add" class="inline-flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-2xl bg-gradient-to-r from-sunset to-terracotta text-white text-xs font-bold shadow-sm hover:opacity-95 active:scale-95 transition">
           <i class="fi fi-rr-gym text-xs"></i> + 重訓
         </button>
         <button type="button" id="btn-open-cardio-add" class="inline-flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-2xl bg-espresso text-white text-xs font-bold shadow-sm hover:opacity-95 active:scale-95 transition">
           <i class="fi fi-rr-running text-xs"></i> + 有氧
-        </button>
-        <button type="button" id="btn-quick-cardio-photo" class="inline-flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-2xl bg-white border border-sand text-espresso hover:border-apricot text-xs font-bold shadow-sm active:scale-95 transition">
-          <i class="fi fi-rr-camera text-terracotta text-xs"></i> 截圖辨識
         </button>
       </div>
 
@@ -418,7 +422,7 @@
 
     <footer class="mt-10 pt-4 border-t border-sand/80 text-center">
       <p class="text-xs font-medium text-warmgray">
-        Daily Note <span class="text-terracotta font-bold">v2.2</span> · 開發者：ElinaJuan · Icons by <a href="https://www.flaticon.com/uicons" target="_blank" rel="noopener noreferrer" class="underline hover:text-terracotta transition">Flaticon</a>
+        Daily Note <span class="text-terracotta font-bold">v2.3</span> · 開發者：ElinaJuan · Icons by <a href="https://www.flaticon.com/uicons" target="_blank" rel="noopener noreferrer" class="underline hover:text-terracotta transition">Flaticon</a>
       </p>
     </footer>
   </div>
@@ -672,35 +676,6 @@
         <button type="button" data-close-modal="modal-cardio" class="w-8 h-8 rounded-full bg-cream hover:bg-peach text-warmgray flex items-center justify-center transition"><i class="fi fi-rr-cross text-xs"></i></button>
       </div>
 
-      <div class="mb-4 p-3.5 rounded-2xl bg-ivory border border-dashed border-apricot space-y-2.5">
-        <input type="file" id="cardio-photo-input" accept="image/*" class="hidden" />
-        <div id="cardio-photo-empty" class="flex items-center justify-between gap-3">
-          <div class="min-w-0">
-            <div class="text-xs font-extrabold text-espresso">上傳手錶 / 跑步機截圖</div>
-            <div class="text-[11px] font-medium text-warmgray mt-0.5">支援 Apple Watch、Garmin、Strava 自動辨識</div>
-          </div>
-          <button type="button" id="btn-pick-cardio-photo" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white border border-sand text-xs font-bold text-terracotta hover:border-terracotta shrink-0 transition"><i class="fi fi-rr-camera text-xs"></i> 選取照片</button>
-        </div>
-        <div id="cardio-photo-preview-wrap" class="hidden space-y-2.5">
-          <div class="flex items-center gap-3">
-            <img id="cardio-photo-thumb" src="" alt="有氧截圖預覽" class="w-16 h-16 rounded-xl object-cover border border-sand bg-white shrink-0" />
-            <div class="flex-1 min-w-0 space-y-2">
-              <p id="cardio-ai-status" class="text-[11px] font-bold text-terracotta leading-snug">照片已就緒，點擊下方「AI 辨識數據」</p>
-              <div class="flex flex-wrap items-center gap-2">
-                <button type="button" id="btn-ai-cardio-vision" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-gradient-to-r from-sunset to-terracotta text-white text-xs font-bold shadow-sm hover:opacity-95 disabled:opacity-50 transition"><i class="fi fi-rr-sparkles text-xs"></i> AI 辨識數據</button>
-                <button type="button" id="btn-change-cardio-photo" class="text-xs font-bold text-warmgray hover:text-espresso transition">更換</button>
-                <button type="button" id="btn-remove-cardio-photo" class="text-xs font-bold text-coralred hover:underline transition">移除</button>
-              </div>
-            </div>
-          </div>
-          <!-- P0-2: Option to skip saving raw image to protect localStorage & Google Sheet cell limit -->
-          <label class="flex items-center gap-2 text-[11px] font-bold text-warmgray cursor-pointer select-none pt-2 border-t border-sand/70">
-            <input type="checkbox" id="cardio-skip-save-photo" checked class="w-3.5 h-3.5 rounded accent-terracotta" />
-            <span>僅保留辨識數據，儲存時不保留原圖（省空間、防容量爆滿）</span>
-          </label>
-        </div>
-      </div>
-
       <form id="form-cardio" class="space-y-3.5">
         <input type="hidden" id="cardio-edit-id" value="" />
         <div>
@@ -779,16 +754,20 @@
       <form id="form-water" class="space-y-3.5">
         <div>
           <label class="block text-xs font-bold text-warmgray mb-1.5">今日累積飲水 (ml)</label>
-          <input type="number" id="input-day-water" min="0" max="15000" step="50" inputmode="numeric" placeholder="0" class="w-full px-3.5 py-2.5 rounded-xl bg-ivory border border-sand text-base font-extrabold text-espresso text-center focus:outline-none focus:ring-2 focus:ring-terracotta" />
+          <input type="number" id="input-day-water" min="0" max="15000" step="1" inputmode="numeric" placeholder="0" class="w-full px-3.5 py-2.5 rounded-xl bg-ivory border border-sand text-base font-extrabold text-espresso text-center focus:outline-none focus:ring-2 focus:ring-terracotta" />
           <div class="grid grid-cols-3 gap-1.5 mt-2">
             <button type="button" data-water-delta="-250" class="water-step-btn py-1.5 rounded-xl bg-cream hover:bg-peach text-xs font-bold text-espresso transition">-250ml</button>
             <button type="button" data-water-delta="250" class="water-step-btn py-1.5 rounded-xl bg-sky-50 hover:bg-sky-100 text-xs font-bold text-sky-700 transition">+250ml</button>
             <button type="button" data-water-delta="500" class="water-step-btn py-1.5 rounded-xl bg-sky-50 hover:bg-sky-100 text-xs font-bold text-sky-700 transition">+500ml</button>
           </div>
+          <div class="flex items-center gap-2 mt-2">
+            <input type="number" id="input-water-custom" min="1" max="5000" step="1" inputmode="numeric" placeholder="自訂容量，例：330" aria-label="自訂加入容量 (ml)" class="flex-1 min-w-0 px-3 py-2 rounded-xl bg-ivory border border-sand text-sm font-bold text-espresso focus:outline-none focus:ring-2 focus:ring-terracotta" />
+            <button type="button" id="btn-water-custom-add" class="px-4 py-2 rounded-xl bg-sky-50 hover:bg-sky-100 text-xs font-extrabold text-sky-700 shrink-0 transition">加入</button>
+          </div>
         </div>
         <div>
           <label class="block text-xs font-bold text-warmgray mb-1.5">每日飲水目標 (ml)</label>
-          <input type="number" id="input-water-goal" min="500" max="8000" step="100" inputmode="numeric" placeholder="2000" class="w-full px-3.5 py-2 rounded-xl bg-ivory border border-sand text-sm font-bold text-espresso text-center focus:outline-none focus:ring-2 focus:ring-terracotta" />
+          <input type="number" id="input-water-goal" min="500" max="8000" step="1" inputmode="numeric" placeholder="2000" class="w-full px-3.5 py-2 rounded-xl bg-ivory border border-sand text-sm font-bold text-espresso text-center focus:outline-none focus:ring-2 focus:ring-terracotta" />
           <p id="water-goal-hint" class="text-[10px] font-semibold text-warmgray mt-1 text-center">一般建議每日飲水量約為體重 × 35 ml</p>
         </div>
         <div class="flex items-center justify-end gap-2 pt-1">
@@ -829,7 +808,7 @@
               <input type="number" id="set-height" min="100" max="230" step="0.1" inputmode="decimal" placeholder="160" class="w-full px-2.5 py-2 rounded-xl bg-white border border-sand text-xs font-bold text-espresso focus:outline-none focus:ring-2 focus:ring-terracotta" />
             </div>
           </div>
-          <div class="grid grid-cols-2 gap-2">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
             <div>
               <label class="block text-[11px] font-bold text-warmgray mb-1">參考體重 (kg)</label>
               <input type="number" id="set-ref-weight" min="25" max="250" step="0.01" inputmode="decimal" placeholder="自動帶入最新紀錄" class="w-full px-2.5 py-2 rounded-xl bg-white border border-sand text-xs font-bold text-espresso focus:outline-none focus:ring-2 focus:ring-terracotta" />
@@ -854,12 +833,12 @@
             <button type="button" data-goal-mode="maintain" class="goal-mode-btn py-2 rounded-xl text-xs font-bold border transition">維持</button>
             <button type="button" data-goal-mode="bulk" class="goal-mode-btn py-2 rounded-xl text-xs font-bold border transition">增肌</button>
           </div>
-          <div class="grid grid-cols-2 gap-2">
-            <div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <div class="min-w-0">
               <label class="block text-[11px] font-bold text-warmgray mb-1">目標體重 (kg)</label>
               <input type="number" id="set-target-weight" min="25" max="250" step="0.1" inputmode="decimal" placeholder="例：50.0" class="w-full px-2.5 py-2 rounded-xl bg-white border border-sand text-xs font-bold text-espresso focus:outline-none focus:ring-2 focus:ring-terracotta" />
             </div>
-            <div>
+            <div class="min-w-0">
               <label class="block text-[11px] font-bold text-warmgray mb-1">預計達成日期</label>
               <input type="date" id="set-target-date" class="w-full px-2.5 py-2 rounded-xl bg-white border border-sand text-xs font-bold text-espresso focus:outline-none focus:ring-2 focus:ring-terracotta" />
             </div>
@@ -890,10 +869,11 @@
         <div class="p-3.5 rounded-2xl bg-ivory border border-sand space-y-2">
           <label class="block text-xs font-bold text-espresso">運動消耗加回今日可攝取額度</label>
           <select id="set-exercise-addback" class="w-full px-3 py-2.5 rounded-xl bg-white border border-sand text-xs font-bold text-espresso focus:outline-none focus:ring-2 focus:ring-terracotta">
-            <option value="0">不加回（推薦：TDEE 已含運動消耗，減脂最穩）</option>
-            <option value="0.5">加回 50%（平衡手錶高估誤差與訓練日飢餓感）</option>
-            <option value="1">加回 100%（日常活動量選「久坐」時適用）</option>
+            <option value="0">不加回（推薦）</option>
+            <option value="0.5">加回 50%</option>
+            <option value="1">加回 100%</option>
           </select>
+          <p class="text-[11px] font-semibold text-warmgray leading-relaxed">不加回：TDEE 已含運動消耗，減脂最穩。50%：兼顧手錶高估與訓練日飢餓感。100%：日常活動量選「久坐」時適用。</p>
           <p id="set-addback-conflict-warn" class="hidden px-2.5 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-[11px] font-semibold text-amber-800 leading-relaxed">
             ⚠️ 您目前日常活動量並非「久坐」，若同時加回運動消耗可能重複計算（Double Counting），建議將活動量改為「久坐 (1.2)」或改選「不加回」。
           </p>
@@ -902,7 +882,7 @@
         <!-- P0-4: Gemini API Key Local Isolation -->
         <div class="p-3.5 rounded-2xl bg-ivory border border-sand space-y-2">
           <div class="flex items-center justify-between gap-2">
-            <label class="text-xs font-bold text-espresso">Gemini API Key（AI 估算與截圖辨識）</label>
+            <label class="text-xs font-bold text-espresso">Gemini API Key（飲食估算與週覆盤）</label>
             <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer" class="text-[11px] font-bold text-terracotta hover:underline shrink-0">前往 AI Studio 取得 ↗</a>
           </div>
           <div class="flex items-center gap-2">
@@ -912,7 +892,7 @@
             </div>
             <button type="button" id="btn-test-gemini" class="px-3.5 py-2.5 rounded-xl bg-cream border border-sand hover:border-apricot text-xs font-bold text-terracotta whitespace-nowrap transition shrink-0">測試連線</button>
           </div>
-          <p id="gemini-test-result" class="text-[11px] font-semibold text-warmgray leading-relaxed">啟用 AI 飲食估算與有氧截圖辨識。</p>
+          <p id="gemini-test-result" class="text-[11px] font-semibold text-warmgray leading-relaxed">啟用 AI 飲食估算與本週體態覆盤。</p>
           <label class="flex items-start gap-2 text-[11px] font-bold text-warmgray cursor-pointer select-none pt-1">
             <input type="checkbox" id="set-sync-gemini-key" class="w-3.5 h-3.5 mt-0.5 rounded accent-terracotta shrink-0" />
             <span>允許將 Gemini API Key 同步至試算表（預設關閉以防金鑰暴露於公開端點；取消勾選並儲存將自動清除試算表內的舊金鑰）</span>
@@ -934,14 +914,14 @@
               <label class="text-[11px] font-bold text-warmgray">自訂同步安全密鑰（Sync Token，選填）</label>
               <button type="button" id="btn-gen-sync-token" class="text-[11px] font-bold text-terracotta hover:underline">隨機產生密鑰</button>
             </div>
-            <input type="text" id="set-sync-token" autocomplete="off" placeholder="留空相容舊版腳本；設定後須於 GAS 腳本同步填入" class="w-full px-3 py-2 rounded-xl bg-white border border-sand text-xs font-bold text-espresso focus:outline-none focus:ring-2 focus:ring-terracotta" />
+            <input type="text" id="set-sync-token" autocomplete="off" placeholder="要跟 Apps Script 裡的 SYNC_TOKEN 完全相同" class="w-full px-3 py-2 rounded-xl bg-white border border-sand text-xs font-bold text-espresso focus:outline-none focus:ring-2 focus:ring-terracotta" />
           </div>
           <div class="flex items-center justify-between flex-wrap gap-2 pt-0.5">
             <button type="button" id="btn-settings-retry-sync" class="text-[11px] font-bold text-warmgray hover:text-espresso underline">立即執行雙向同步</button>
             <button type="button" id="btn-copy-share-url" class="text-[11px] font-bold text-terracotta hover:underline">複製免設定同步連結</button>
           </div>
           <p id="pwa-sync-tip" class="hidden px-3 py-2 rounded-xl bg-amber-50 border border-amber-200 text-[11px] font-semibold text-amber-800 leading-relaxed">
-            📱 iPhone 主畫面 App 與 Safari 儲存空間獨立，請在此貼上一次試算表網址並按「儲存並同步」，之後就能自動同步。
+            📱 主畫面 App 不會沿用 Safari 的設定。請在已能同步的裝置按「複製免設定同步連結」，貼到上方網址欄，再按「儲存並同步」。
           </p>
 
           <!-- Collapsible GAS Script Template -->
@@ -1044,7 +1024,6 @@
       bodyProfile: 'dailynote_body_v1',
       goalPlan: 'dailynote_goal_plan_v1',
       pendingSync: 'dailynote_pending_sync_v1',
-      skipSavePhoto: 'dailynote_skip_save_photo_v1',
       aiReview: 'dailynote_ai_review_v1'
     };
 
@@ -1091,7 +1070,6 @@
     let workingGeminiModel = '', discoveredGeminiModels = [], discoveredForKey = '';
     let pendingSync = { dailyLogs: {}, profile: false, needsInitialPull: false };
     let flushPromise = null, profileRevision = 0;
-    let skipSaveCardioPhoto = true;
     let lastSyncSuccessTime = '', isSyncingNow = false;
     let activeTab = 'diet', currentDateKey = formatDateKey(new Date()), calendarMonthDate = new Date();
     const expandedMeals = { '早餐': false, '午餐': false, '晚餐': false, '點心': false };
@@ -1099,7 +1077,7 @@
     const chartInstances = {};
     let isManagingPresets = false, mealScaleBase = null, builderSets = [], selectedWorkoutIntensity = 'compound';
     let isWorkoutBodyweight = false, selectedWorkoutRpe = null;
-    let lastMatchedWorkout = null, selectedCardioType = '跑步', currentCardioPhotoDataUrl = '', currentCardioPhotoBase64 = '';
+    let lastMatchedWorkout = null, selectedCardioType = '跑步';
     let draftGoalMode = 'cut', latestRecommendedGoals = null, toastTimer = null;
     let restTimerDefaultSec = 90, restTimerRemainingSec = 90, restTimerEndMs = 0, restTimerInterval = null;
     let pendingImportData = null;
@@ -1388,29 +1366,6 @@
         throw err;
       } finally { clearTimeout(t); }
     }
-    function compressImageDual(file) {
-      return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onerror = () => reject(new Error('無法讀取圖片檔案'));
-        reader.onload = () => {
-          const img = new Image();
-          img.onerror = () => reject(new Error('圖片格式無法解析'));
-          img.onload = () => {
-            const resize = (maxEdge, q) => {
-              let w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
-              if (w > maxEdge || h > maxEdge) { const r = Math.min(maxEdge / w, maxEdge / h); w = Math.max(1, Math.round(w * r)); h = Math.max(1, Math.round(h * r)); }
-              const c = document.createElement('canvas'); c.width = w; c.height = h;
-              const ctx = c.getContext('2d'); ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, w, h); ctx.drawImage(img, 0, 0, w, h);
-              return c.toDataURL('image/jpeg', q);
-            };
-            const aiDataUrl = resize(1024, 0.82), storageDataUrl = resize(480, 0.68);
-            resolve({ aiBase64: aiDataUrl.split(',')[1] || '', storageDataUrl });
-          };
-          img.src = reader.result;
-        };
-        reader.readAsDataURL(file);
-      });
-    }
     function setupAppleTouchIcon() {
       try {
         const c = document.createElement('canvas'); c.width = 180; c.height = 180;
@@ -1452,7 +1407,7 @@
     function buildJsonBackupPayload() {
       return {
         app: 'Daily Note',
-        version: '2.2',
+        version: '2.3',
         exportedAt: new Date().toISOString(),
         data: {
           logs,
@@ -1683,7 +1638,7 @@
         usageBar.style.width = `${stats.pct}%`;
         usageBar.className = 'h-full rounded-full transition-all duration-300 ' + (stats.pct >= 80 ? 'bg-coralred' : stats.pct >= 55 ? 'bg-amber-400' : 'bg-sage');
         photoCountEl.textContent = `目前保留 ${stats.photoCount} 張有氧原圖`;
-        if (purgeBtn) purgeBtn.disabled = stats.photoCount === 0;
+        if (purgeBtn) { purgeBtn.disabled = stats.photoCount === 0; purgeBtn.parentElement.classList.toggle('hidden', stats.photoCount === 0); }
       }
     }
 
@@ -1733,8 +1688,6 @@
           }
         }
 
-        const rawSkip = localStorage.getItem(STORAGE_KEYS.skipSavePhoto);
-        if (rawSkip !== null) skipSaveCardioPhoto = rawSkip === '1';
 
         gasUrl = extractShareConfig(localStorage.getItem(STORAGE_KEYS.gasUrl) || localStorage.getItem('fitlog_gas_url') || '').url;
         syncToken = (localStorage.getItem(STORAGE_KEYS.syncToken) || '').trim();
@@ -1769,7 +1722,6 @@
         localStorage.setItem(STORAGE_KEYS.syncToken, syncToken);
         localStorage.setItem(STORAGE_KEYS.geminiKey, geminiApiKey);
         localStorage.setItem(STORAGE_KEYS.syncGeminiKey, syncGeminiKey ? '1' : '0');
-        localStorage.setItem(STORAGE_KEYS.skipSavePhoto, skipSaveCardioPhoto ? '1' : '0');
         if (workingGeminiModel) localStorage.setItem(STORAGE_KEYS.workingModel, workingGeminiModel);
         updateStorageMonitorUI(false);
         return true;
@@ -1818,7 +1770,7 @@
       const bodyObj = syncToken ? { ...payload, token: syncToken } : payload;
       const bodyStr = JSON.stringify(bodyObj);
       if (bodyStr.length > 48000) {
-        showToast('⚠️ 單日資料量過大（含圖片），試算表儲存格可能截斷，建議勾選「不保留原圖」');
+        showToast('⚠️ 單日資料量過大（含圖片），試算表儲存格可能截斷，請到設定清除舊的有氧原圖');
       }
       const res = await fetchWithTimeout(gasUrl, {
         method: 'POST',
@@ -2095,7 +2047,7 @@
     function extractJsonFromGeminiResponse(data) {
       const cand = data?.candidates?.[0];
       const raw = (cand?.content?.parts || []).filter((p) => p && typeof p.text === 'string' && !p.thought).map((p) => p.text).join('\n').trim();
-      if (!raw) throw new Error(cand?.finishReason === 'SAFETY' ? '內容被安全機制攔截，請換一張截圖' : 'AI 未回傳有效內容，請再試一次');
+      if (!raw) throw new Error(cand?.finishReason === 'SAFETY' ? '內容被安全機制攔截，請調整後再試' : 'AI 未回傳有效內容，請再試一次');
       const fenceOpen = new RegExp('`{3}(?:json)?\\s*', 'gi');
       const fenceClose = new RegExp('`{3}\\s*', 'g');
       const cleaned = raw.replace(fenceOpen, '').replace(fenceClose, '').trim();
@@ -2156,12 +2108,6 @@
         reason: r.reason || 'Gemini AI 估算完成'
       };
     }
-    async function recognizeCardioPhotoWithAI(base64) {
-      const prompt = `你是運動數據分析助手，請從這張運動摘要截圖讀取數據。請嚴格只回傳 JSON：{"type":"運動名稱(繁體中文，例：跑步、飛輪、滑步機、健走、游泳、爬樓梯等)","duration":數字(總分鐘數),"distance":數字或null(公里),"avgHr":數字或null(平均心率bpm),"calories":數字(動態卡路里kcal),"note":"簡短備註(可空)"}`;
-      const { data: result, model } = await callGeminiJSON([{ text: prompt }, { inlineData: { mimeType: 'image/jpeg', data: base64 } }], null, false, 30000);
-      return { result, model };
-    }
-
     // 6B. AI 週覆盤 (P2-1)
     const AI_REVIEW_MIN_DAYS = 3;
     let aiReviewBusyWeek = '', aiReviewError = { week: '', text: '' };
@@ -2393,7 +2339,10 @@ ${JSON.stringify(data)}`;
     }
     function renderDateBar() {
       const curD = parseDateKey(currentDateKey);
-      document.getElementById('current-date-label').textContent = `${currentDateKey} (${getWeekdayLabel(curD)})`;
+      // 手機寬度有限：只顯示月/日（非今年才加年份），桌面顯示完整日期
+      const [yy, mm, dd] = currentDateKey.split('-');
+      const shortDate = `${curD.getFullYear() === new Date().getFullYear() ? '' : `${yy.slice(2)}/`}${Number(mm)}/${Number(dd)}`;
+      document.getElementById('current-date-label').innerHTML = `<span class="sm:hidden">${shortDate} ${getWeekdayLabel(curD)}</span><span class="hidden sm:inline">${currentDateKey} (${getWeekdayLabel(curD)})</span>`;
       document.getElementById('btn-jump-today').classList.toggle('hidden', currentDateKey === formatDateKey(new Date()));
       const w = getLog().weight;
       document.getElementById('quick-weight-text').textContent = (w !== null && w !== undefined && w !== '') ? `${fmt2(w)} kg` : '記體重';
@@ -2534,7 +2483,7 @@ ${JSON.stringify(data)}`;
 
       const cList = document.getElementById('cardio-list');
       cList.innerHTML = log.cardio.length === 0
-        ? '<div class="bg-white border border-sand rounded-3xl p-5 text-center shadow-card"><div class="text-xs font-bold text-warmgray">今日尚未紀錄有氧運動，點上方「+ 有氧」或「截圖辨識」可新增多筆</div></div>'
+        ? '<div class="bg-white border border-sand rounded-3xl p-5 text-center shadow-card"><div class="text-xs font-bold text-warmgray">今日尚未紀錄有氧運動，點上方「+ 有氧」可新增多筆</div></div>'
         : log.cardio.map((c) => {
             const pace = formatPace(c.duration, c.distance);
             const zoneInfo = getCardioHrZoneInfo(c.avgHr);
@@ -2703,7 +2652,7 @@ ${JSON.stringify(data)}`;
       const commonOpts = {
         responsive: true, maintainAspectRatio: false,
         plugins: { legend: { labels: { boxWidth: 10, font: { size: 11, weight: '600' }, color: '#8C7262' } } },
-        scales: { x: { grid: { display: false }, ticks: { color: '#8C7262', font: { size: 10 }, maxRotation: 0, autoSkip: true } }, y: { beginAtZero: true, grid: { color: '#F5EAE0' }, ticks: { color: '#8C7262', font: { size: 10 } } } }
+        scales: { x: { grid: { display: false }, ticks: { color: '#8C7262', font: { size: 11 }, maxRotation: 0, autoSkip: true } }, y: { beginAtZero: true, grid: { color: '#F5EAE0' }, ticks: { color: '#8C7262', font: { size: 11 } } } }
       };
 
       const calChartOpts = {
@@ -2735,8 +2684,8 @@ ${JSON.stringify(data)}`;
             { label: '單日體重', data: weightArr, borderColor: 'rgba(224, 106, 59, 0.45)', backgroundColor: '#E06A3B', borderWidth: 1.5, fill: false, spanGaps: true, tension: 0.2, pointRadius: 3.5 }
           ];
       if (Number(goalPlan.targetWeight) > 0) wDs.push({ label: `目標 ${fmtClean(goalPlan.targetWeight)}kg`, data: labels.map(() => round2(goalPlan.targetWeight)), borderColor: '#4E9F72', borderDash: [5, 4], borderWidth: 1.5, pointRadius: 0, fill: false });
-      renderChart('chart-weight', { type: 'line', data: { labels, datasets: wDs }, options: { ...commonOpts, scales: { x: commonOpts.scales.x, y: { beginAtZero: false, grid: { color: '#F5EAE0' }, ticks: { color: '#8C7262', font: { size: 10 } } } } } });
-      renderChart('chart-cardio', { type: 'bar', data: { labels, datasets: [{ label: byMonth ? '月總距離 (km)' : '距離 (km)', data: distArr, backgroundColor: '#E06A3B', borderRadius: 6, yAxisID: 'y' }, { label: byMonth ? '月總時長 (分)' : '時長 (分)', data: durArr, type: 'line', borderColor: '#3D2E25', tension: 0.3, pointRadius: 3, yAxisID: 'y1' }] }, options: { responsive: true, maintainAspectRatio: false, plugins: commonOpts.plugins, scales: { x: commonOpts.scales.x, y: { beginAtZero: true, position: 'left', grid: { color: '#F5EAE0' }, ticks: { color: '#E06A3B', font: { size: 10 } } }, y1: { beginAtZero: true, position: 'right', grid: { display: false }, ticks: { color: '#3D2E25', font: { size: 10 } } } } } });
+      renderChart('chart-weight', { type: 'line', data: { labels, datasets: wDs }, options: { ...commonOpts, scales: { x: commonOpts.scales.x, y: { beginAtZero: false, grid: { color: '#F5EAE0' }, ticks: { color: '#8C7262', font: { size: 11 } } } } } });
+      renderChart('chart-cardio', { type: 'bar', data: { labels, datasets: [{ label: byMonth ? '月總距離 (km)' : '距離 (km)', data: distArr, backgroundColor: '#E06A3B', borderRadius: 6, yAxisID: 'y' }, { label: byMonth ? '月總時長 (分)' : '時長 (分)', data: durArr, type: 'line', borderColor: '#3D2E25', tension: 0.3, pointRadius: 3, yAxisID: 'y1' }] }, options: { responsive: true, maintainAspectRatio: false, plugins: commonOpts.plugins, scales: { x: commonOpts.scales.x, y: { beginAtZero: true, position: 'left', grid: { color: '#F5EAE0' }, ticks: { color: '#E06A3B', font: { size: 11 } } }, y1: { beginAtZero: true, position: 'right', grid: { display: false }, ticks: { color: '#3D2E25', font: { size: 11 } } } } } });
 
       // P1-2: Render Strength Progressive Overload Chart (Total Volume or Exercise-specific e1RM)
       const exSelect = document.getElementById('trend-strength-exercise');
@@ -2791,8 +2740,8 @@ ${JSON.stringify(data)}`;
               responsive: true, maintainAspectRatio: false, plugins: commonOpts.plugins,
               scales: {
                 x: commonOpts.scales.x,
-                y: { beginAtZero: true, position: 'left', grid: { color: '#F5EAE0' }, ticks: { color: '#E06A3B', font: { size: 10 } } },
-                y1: { beginAtZero: true, position: 'right', grid: { display: false }, ticks: { color: '#3D2E25', font: { size: 10 } } }
+                y: { beginAtZero: true, position: 'left', grid: { color: '#F5EAE0' }, ticks: { color: '#E06A3B', font: { size: 11 } } },
+                y1: { beginAtZero: true, position: 'right', grid: { display: false }, ticks: { color: '#3D2E25', font: { size: 11 } } }
               }
             }
           });
@@ -2834,7 +2783,7 @@ ${JSON.stringify(data)}`;
                 { label: '最高單組重量 (kg)', data: topWeightArr, borderColor: '#4E9F72', borderDash: [4, 3], borderWidth: 2, fill: false, spanGaps: true, tension: 0.25, pointRadius: 3 }
               ]
             },
-            options: { ...commonOpts, scales: { x: commonOpts.scales.x, y: { beginAtZero: false, grid: { color: '#F5EAE0' }, ticks: { color: '#8C7262', font: { size: 10 } } } } }
+            options: { ...commonOpts, scales: { x: commonOpts.scales.x, y: { beginAtZero: false, grid: { color: '#F5EAE0' }, ticks: { color: '#8C7262', font: { size: 11 } } } } }
           });
         }
       }
@@ -3013,23 +2962,14 @@ ${JSON.stringify(data)}`;
       const badge = document.getElementById('cardio-pace-badge');
       if (pace) { badge.textContent = pace; badge.classList.remove('hidden'); } else badge.classList.add('hidden');
     }
-    function setCardioModalPhoto(storageDataUrl, aiBase64 = '') {
-      currentCardioPhotoDataUrl = storageDataUrl || '';
-      currentCardioPhotoBase64 = aiBase64 || (storageDataUrl?.includes(',') ? storageDataUrl.split(',')[1] : '');
-      const empty = document.getElementById('cardio-photo-empty'), prev = document.getElementById('cardio-photo-preview-wrap'), thumb = document.getElementById('cardio-photo-thumb');
-      if (currentCardioPhotoDataUrl) { thumb.src = currentCardioPhotoDataUrl; empty.classList.add('hidden'); prev.classList.remove('hidden'); }
-      else { thumb.src = ''; empty.classList.remove('hidden'); prev.classList.add('hidden'); }
-    }
-    function openCardioAddModal(triggerPhoto = false) {
+    function openCardioAddModal() {
       document.getElementById('modal-cardio-title').textContent = '新增有氧紀錄';
       document.getElementById('cardio-edit-id').value = ''; selectedCardioType = '跑步';
       document.getElementById('cardio-type-input').value = selectedCardioType;
-      ['cardio-dur', 'cardio-dist', 'cardio-hr', 'cardio-cal', 'cardio-note', 'cardio-photo-input'].forEach((id) => { document.getElementById(id).value = ''; });
-      document.getElementById('cardio-skip-save-photo').checked = skipSaveCardioPhoto;
+      ['cardio-dur', 'cardio-dist', 'cardio-hr', 'cardio-cal', 'cardio-note'].forEach((id) => { document.getElementById(id).value = ''; });
       document.getElementById('btn-delete-cardio').classList.add('hidden'); resetDeleteButton('btn-delete-cardio');
       document.getElementById('btn-submit-cardio').textContent = '儲存有氧';
-      setCardioModalPhoto(''); renderCardioTypePills(); updateCardioPaceBadge(); openModal('modal-cardio');
-      if (triggerPhoto) setTimeout(() => document.getElementById('cardio-photo-input').click(), 120);
+      renderCardioTypePills(); updateCardioPaceBadge(); openModal('modal-cardio');
     }
     function openCardioEditModal(id) {
       const it = getLog().cardio.find((c) => c.id === id); if (!it) return;
@@ -3038,12 +2978,9 @@ ${JSON.stringify(data)}`;
       document.getElementById('cardio-type-input').value = selectedCardioType;
       document.getElementById('cardio-dur').value = it.duration ?? ''; document.getElementById('cardio-dist').value = it.distance ?? '';
       document.getElementById('cardio-hr').value = it.avgHr ?? ''; document.getElementById('cardio-cal').value = it.calories ?? '';
-      document.getElementById('cardio-note').value = it.note || ''; document.getElementById('cardio-photo-input').value = '';
-      document.getElementById('cardio-skip-save-photo').checked = it.photo ? false : skipSaveCardioPhoto;
+      document.getElementById('cardio-note').value = it.note || '';
       document.getElementById('btn-delete-cardio').classList.remove('hidden'); resetDeleteButton('btn-delete-cardio');
       document.getElementById('btn-submit-cardio').textContent = '儲存變更';
-      setCardioModalPhoto(it.photo || '');
-      if (it.photo) document.getElementById('cardio-ai-status').textContent = '已附帶紀錄截圖，可重新辨識或更換';
       renderCardioTypePills(); updateCardioPaceBadge(); openModal('modal-cardio');
     }
     function openLightbox(src, title, sub) {
@@ -3223,7 +3160,7 @@ function doPost(e) {
 
       const isPWA = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
       document.getElementById('pwa-sync-tip').classList.toggle('hidden', !(isPWA && !gasUrl));
-      document.getElementById('gemini-test-result').textContent = workingGeminiModel ? `目前配對模型：${workingGeminiModel}。` : '啟用 AI 飲食估算與有氧截圖辨識。';
+      document.getElementById('gemini-test-result').textContent = workingGeminiModel ? `目前配對模型：${workingGeminiModel}。` : '啟用 AI 飲食估算與本週體態覆盤。';
       document.getElementById('gemini-test-result').className = 'text-[11px] font-semibold text-warmgray leading-relaxed';
       openModal('modal-settings');
       if (scrollToStorage) {
@@ -3277,6 +3214,7 @@ function doPost(e) {
       document.getElementById('btn-water-edit').addEventListener('click', () => {
         const log = getLog();
         document.getElementById('input-day-water').value = Math.round(Number(log.water) || 0);
+        document.getElementById('input-water-custom').value = '';
         document.getElementById('input-water-goal').value = Math.round(Number(goals.water) || 2000);
         const refW = getReferenceWeightKg();
         document.getElementById('water-goal-hint').textContent = `依參考體重 ${fmtClean(refW)}kg 建議每日約 ${Math.round(refW * 35)} ml`;
@@ -3286,8 +3224,18 @@ function doPost(e) {
         const inp = document.getElementById('input-day-water');
         inp.value = Math.max(0, Math.round((Number(inp.value) || 0) + (Number(b.dataset.waterDelta) || 0)));
       }));
+      const addCustomWater = () => {
+        const custom = document.getElementById('input-water-custom'), total = document.getElementById('input-day-water');
+        const ml = Math.round(Number(custom.value) || 0);
+        if (ml <= 0) { showToast('請輸入要加入的容量'); return; }
+        total.value = Math.min(15000, Math.round((Number(total.value) || 0) + ml));
+        custom.value = '';
+      };
+      document.getElementById('btn-water-custom-add').addEventListener('click', addCustomWater);
+      document.getElementById('input-water-custom').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); addCustomWater(); } });
       document.getElementById('form-water').addEventListener('submit', (e) => {
         e.preventDefault();
+        if (document.getElementById('input-water-custom').value.trim()) addCustomWater();
         const log = getLog();
         log.water = Math.max(0, Math.round(Number(document.getElementById('input-day-water').value) || 0));
         const newGoal = Math.max(500, Math.round(Number(document.getElementById('input-water-goal').value) || 2000));
@@ -3465,47 +3413,10 @@ function doPost(e) {
         getLog().workouts = getLog().workouts.filter((w) => w.id !== id); closeModal('modal-workout'); renderAll(); saveCurrentDay(); showToast('已刪除重訓動作');
       });
 
-      document.getElementById('btn-open-cardio-add').addEventListener('click', () => openCardioAddModal(false));
-      document.getElementById('btn-quick-cardio-photo').addEventListener('click', () => openCardioAddModal(true));
-      document.getElementById('btn-pick-cardio-photo').addEventListener('click', () => document.getElementById('cardio-photo-input').click());
-      document.getElementById('btn-change-cardio-photo').addEventListener('click', () => document.getElementById('cardio-photo-input').click());
-      document.getElementById('btn-remove-cardio-photo').addEventListener('click', () => { document.getElementById('cardio-photo-input').value = ''; setCardioModalPhoto(''); });
-      document.getElementById('cardio-skip-save-photo').addEventListener('change', (e) => {
-        skipSaveCardioPhoto = e.target.checked;
-        saveLocalState();
-      });
+      document.getElementById('btn-open-cardio-add').addEventListener('click', () => openCardioAddModal());
       document.getElementById('cardio-type-input').addEventListener('input', (e) => { selectedCardioType = e.target.value.trim(); renderCardioTypePills(); });
       document.getElementById('cardio-dur').addEventListener('input', updateCardioPaceBadge);
       document.getElementById('cardio-dist').addEventListener('input', updateCardioPaceBadge);
-      document.getElementById('cardio-photo-input').addEventListener('change', async (e) => {
-        const file = e.target.files?.[0]; e.target.value = ''; if (!file) return;
-        const st = document.getElementById('cardio-ai-status'); st.textContent = '正在壓縮處理照片...';
-        try { const { aiBase64, storageDataUrl } = await compressImageDual(file); setCardioModalPhoto(storageDataUrl, aiBase64); st.textContent = geminiApiKey ? '照片已就緒，點擊下方「AI 辨識數據」' : '⚠️ 請先於設定填入 Gemini API Key'; }
-        catch (err) { showToast(err.message || '照片載入失敗'); }
-      });
-      document.getElementById('btn-ai-cardio-vision').addEventListener('click', async () => {
-        const st = document.getElementById('cardio-ai-status'), btn = document.getElementById('btn-ai-cardio-vision');
-        if (!currentCardioPhotoBase64) { showToast('請先選擇運動截圖'); return; }
-        if (!geminiApiKey.trim()) { st.textContent = '⚠️ 請先於設定填入 Gemini API Key'; showToast('請先於設定填入 Gemini API Key'); return; }
-        if (!navigator.onLine) { st.textContent = '⚠️ 目前離線，無法辨識截圖，請先手動輸入數據'; return; }
-        btn.disabled = true; st.textContent = 'AI 辨識截圖數據中...';
-        try {
-          const { result: r, model } = await recognizeCardioPhotoWithAI(currentCardioPhotoBase64);
-          if (r.type && String(r.type).trim()) {
-            selectedCardioType = String(r.type).trim();
-            document.getElementById('cardio-type-input').value = selectedCardioType;
-            renderCardioTypePills();
-          }
-          const du = parseNumericValue(r.duration), di = parseNumericValue(r.distance), hr = parseNumericValue(r.avgHr), ca = parseNumericValue(r.calories);
-          if (du > 0) document.getElementById('cardio-dur').value = du;
-          if (di !== null && di >= 0) document.getElementById('cardio-dist').value = di;
-          if (hr > 0) document.getElementById('cardio-hr').value = hr;
-          if (ca !== null && ca >= 0) document.getElementById('cardio-cal').value = ca;
-          if (r.note) document.getElementById('cardio-note').value = String(r.note).trim();
-          updateCardioPaceBadge(); st.textContent = `✅ 辨識完成（${model}），請確認數據後儲存`; showToast('AI 截圖辨識完成！');
-        } catch (err) { st.textContent = `⚠️ ${err.message || 'AI 辨識失敗'}`; showToast(err.message || 'AI 辨識失敗'); }
-        finally { btn.disabled = false; }
-      });
       document.getElementById('form-cardio').addEventListener('submit', (e) => {
         e.preventDefault();
         const editId = document.getElementById('cardio-edit-id').value;
@@ -3514,14 +3425,12 @@ function doPost(e) {
         const rd = document.getElementById('cardio-dist').value.trim(), distance = rd === '' ? null : Math.max(0, round2(rd));
         const rh = document.getElementById('cardio-hr').value.trim(), avgHr = rh === '' ? null : Math.max(0, round2(rh));
         const calories = Math.max(0, round2(document.getElementById('cardio-cal').value)), note = document.getElementById('cardio-note').value.trim();
-        const skipPhoto = document.getElementById('cardio-skip-save-photo').checked;
-        const photo = skipPhoto ? '' : (currentCardioPhotoDataUrl || '');
         const log = getLog();
         if (editId) {
           const i = log.cardio.findIndex((c) => c.id === editId);
-          if (i !== -1) log.cardio[i] = { ...log.cardio[i], type: cardioType, duration, distance, avgHr, calories, note, photo };
+          if (i !== -1) log.cardio[i] = { ...log.cardio[i], type: cardioType, duration, distance, avgHr, calories, note };
           showToast('已更新有氧紀錄');
-        } else { log.cardio.push({ id: uid('c'), type: cardioType, duration, distance, avgHr, calories, note, photo }); showToast('已新增有氧紀錄'); }
+        } else { log.cardio.push({ id: uid('c'), type: cardioType, duration, distance, avgHr, calories, note }); showToast('已新增有氧紀錄'); }
         closeModal('modal-cardio'); renderAll(); saveCurrentDay();
       });
       document.getElementById('btn-delete-cardio').addEventListener('click', (e) => {
